@@ -30,7 +30,7 @@ import com.mudita.mmd.components.text.TextMMD
 /** First run: nothing is linked yet. */
 @Composable
 fun WelcomeScreen(onLink: () -> Unit) {
-    Screen("Still") {
+    Screen("Hvisk") {
         Column(
             Modifier.weight(1f).fillMaxWidth().padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),

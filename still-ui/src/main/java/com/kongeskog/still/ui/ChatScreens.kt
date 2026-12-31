@@ -151,7 +151,7 @@ fun ConversationListScreen(
     onLongPress: (Long) -> Unit = {},
 ) {
     val haptics = LocalHapticFeedback.current
-    Screen(if (onBack != null) stringResource(R.string.archived) else "Still", onBack, actions = {
+    Screen(if (onBack != null) stringResource(R.string.archived) else "Hvisk", onBack, actions = {
         if (onBack == null) {
             BarAction(Icons.Search, stringResource(R.string.search), onSearch)
             BarAction(Icons.Settings, stringResource(R.string.settings), onSettings)

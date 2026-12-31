@@ -479,7 +479,7 @@ fun SettingsScreen(page: SettingsPage, state: SettingsUi, actions: SettingsActio
                     SwitchRow(stringResource(R.string.enter_key_sends), state.enterSends, actions::enterSends)
                 }
                 SettingsPage.About -> {
-                    ListRow("Still", state.version)
+                    ListRow("Hvisk", state.version)
                     ListRow(if (state.updateDue) stringResource(R.string.update_due) else stringResource(R.string.up_to_date), stringResource(R.string.libraries_from, state.librariesUpdated))
                     NavRow(stringResource(R.string.library_checks), onClick = actions::checks)
                 }
