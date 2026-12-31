@@ -45,4 +45,4 @@ Layout and emulator builds: `gradle assemblePreview` (side-by-side R8 `.rust` bu
 
 ## License
 
-GPL-3.0. See [LICENSE](./LICENSE). Required because Hvisk links Signal's [libsignal](https://github.com/signalapp/libsignal) and [RingRTC](https://github.com/signalapp/ringrtc) (AGPL-3.0), with protocol flows adapted from [signal-cli](https://github.com/AsamK/signal-cli) (GPL-3.0). All other Atlify Labs repositories are Apache-2.0.
+GPL-3.0. See [LICENSE](./LICENSE). Required because Hvisk links Signal's [libsignal](https://github.com/signalapp/libsignal) and [RingRTC](https://github.com/signalapp/ringrtc) (AGPL-3.0), with protocol flows adapted from [signal-cli](https://github.com/AsamK/signal-cli) (GPL-3.0). All other Atlify repositories are Apache-2.0.
