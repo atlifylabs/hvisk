@@ -357,6 +357,7 @@ data class SettingsUi(
     val ringtoneUri: String? = null,
     val systemRingtones: List<RingtoneOption> = emptyList(),
     val enterSends: Boolean, val largeText: Boolean,
+    val appearanceLabel: String = "System",
 )
 
 interface SettingsActions {
@@ -369,6 +370,7 @@ interface SettingsActions {
     fun ringtoneSystem(uri: String, title: String)
     fun enterSends(on: Boolean)
     fun largeText(on: Boolean)
+    fun cycleAppearance() {}
     fun checks()
     fun transferHistory()
     fun makeMain()
@@ -398,6 +400,7 @@ fun SettingsScreen(page: SettingsPage, state: SettingsUi, actions: SettingsActio
                     NavRow(stringResource(R.string.privacy)) { onOpen(SettingsPage.Privacy) }
                     NavRow(stringResource(R.string.notifications)) { onOpen(SettingsPage.Notifications) }
                     NavRow(stringResource(R.string.chats)) { onOpen(SettingsPage.Chats) }
+                    ListRow("Appearance", state.appearanceLabel, onClick = actions::cycleAppearance)
                     NavRow(stringResource(R.string.about)) { onOpen(SettingsPage.About) }
                 }
                 SettingsPage.Account -> {
@@ -588,7 +591,7 @@ fun CallsHomeScreen(
                 Box(
                     Modifier
                         .size(40.dp)
-                        .border(2.dp, Color.Black, RoundedCornerShape(10.dp)),
+                        .border(2.dp, LocalStillPalette.current.ink, RoundedCornerShape(10.dp)),
                     contentAlignment = Alignment.Center,
                 ) {
                     Icon(Icons.Link, null, Modifier.size(22.dp))
@@ -645,7 +648,7 @@ fun CallsHomeScreen(
                             Spacer(Modifier.width(8.dp))
                             Box(
                                 Modifier
-                                    .border(2.dp, Color.Black, RoundedCornerShape(8.dp))
+                                    .border(2.dp, LocalStillPalette.current.ink, RoundedCornerShape(8.dp))
                                     .padding(horizontal = 14.dp, vertical = 6.dp),
                                 contentAlignment = Alignment.Center,
                             ) {
@@ -942,7 +945,7 @@ fun CallLinkDetailsScreen(
                 Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 16.dp, vertical = 12.dp)
-                    .border(1.dp, Color.Black, RoundedCornerShape(10.dp))
+                    .border(1.dp, LocalStillPalette.current.ink, RoundedCornerShape(10.dp))
                     .padding(horizontal = 12.dp, vertical = 10.dp),
             ) {
                 TextMMD(

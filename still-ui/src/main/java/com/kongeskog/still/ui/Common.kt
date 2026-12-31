@@ -1,9 +1,11 @@
 package com.kongeskog.still.ui
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -17,12 +19,19 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -40,6 +49,7 @@ import androidx.compose.ui.graphics.vector.path
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.mudita.mmd.ThemeMMD
 import com.mudita.mmd.components.buttons.ButtonMMD
 import com.mudita.mmd.components.buttons.OutlinedButtonMMD
 import com.mudita.mmd.components.divider.HorizontalDividerMMD
@@ -49,9 +59,117 @@ import com.mudita.mmd.components.text_field.TextFieldDefaultsMMD
 import com.mudita.mmd.components.text_field.TextFieldMMD
 
 /*
- * One design language for every screen, taken from Mudita's Messages app: a heavy rule under
- * a bold title, open line icons, bold names over dotted row dividers, and no explanatory prose.
+ * One design language for every screen, taken from Mudita's Messages app with Light & Dark E Ink modes:
+ * a heavy rule under a bold title, open line icons, bold names over dotted row dividers, and no explanatory prose.
  */
+
+enum class StillAppearance(val key: String, val label: String) {
+    SYSTEM("system", "System"),
+    LIGHT("light", "Light"),
+    DARK("dark", "Dark"),
+    ;
+
+    fun resolveDark(systemInDarkTheme: Boolean): Boolean = when (this) {
+        SYSTEM -> systemInDarkTheme
+        LIGHT -> false
+        DARK -> true
+    }
+
+    fun next(): StillAppearance = when (this) {
+        SYSTEM -> LIGHT
+        LIGHT -> DARK
+        DARK -> SYSTEM
+    }
+
+    companion object {
+        fun fromKey(key: String?): StillAppearance =
+            entries.firstOrNull { it.key.equals(key, ignoreCase = true) } ?: SYSTEM
+    }
+}
+
+@Immutable
+data class StillPalette(
+    val canvas: Color,
+    val surface: Color,
+    val ink: Color,
+    val muted: Color,
+    val isDark: Boolean,
+)
+
+val LightStillPalette = StillPalette(
+    canvas = Color.White,
+    surface = Color.White,
+    ink = Color.Black,
+    muted = Color.Black,
+    isDark = false,
+)
+
+val DarkStillPalette = StillPalette(
+    canvas = Color.Black,
+    surface = Color(0xFF141414),
+    ink = Color.White,
+    muted = Color(0xFFD4D4D4),
+    isDark = true,
+)
+
+val LocalStillPalette = staticCompositionLocalOf { LightStillPalette }
+
+private val StillLightColorScheme = lightColorScheme(
+    primary = Color.Black,
+    onPrimary = Color.White,
+    primaryContainer = Color.Black,
+    onPrimaryContainer = Color.White,
+    secondary = Color.Black,
+    onSecondary = Color.White,
+    secondaryContainer = Color.Black,
+    onSecondaryContainer = Color.White,
+    background = Color.White,
+    onBackground = Color.Black,
+    surface = Color.White,
+    onSurface = Color.Black,
+    surfaceVariant = Color.White,
+    onSurfaceVariant = Color.Black,
+    outline = Color.Black,
+    outlineVariant = Color.Black,
+)
+
+private val StillDarkColorScheme = darkColorScheme(
+    primary = Color.White,
+    onPrimary = Color.Black,
+    primaryContainer = Color.White,
+    onPrimaryContainer = Color.Black,
+    secondary = Color.White,
+    onSecondary = Color.Black,
+    secondaryContainer = Color.White,
+    onSecondaryContainer = Color.Black,
+    background = Color.Black,
+    onBackground = Color.White,
+    surface = Color.Black,
+    onSurface = Color.White,
+    surfaceVariant = Color(0xFF141414),
+    onSurfaceVariant = Color(0xFFD4D4D4),
+    outline = Color.White,
+    outlineVariant = Color(0xFFD4D4D4),
+)
+
+@Composable
+fun StillTheme(
+    appearance: StillAppearance = StillAppearance.SYSTEM,
+    darkOverride: Boolean? = null,
+    content: @Composable () -> Unit,
+) {
+    val isDark = darkOverride ?: appearance.resolveDark(isSystemInDarkTheme())
+    val palette = if (isDark) DarkStillPalette else LightStillPalette
+    val colorScheme = if (isDark) StillDarkColorScheme else StillLightColorScheme
+    ThemeMMD(colorScheme = colorScheme) {
+        CompositionLocalProvider(
+            LocalStillPalette provides palette,
+            LocalContentColor provides palette.ink,
+        ) {
+            content()
+        }
+    }
+}
 
 private fun lineIcon(name: String, draw: PathBuilder.() -> Unit): ImageVector =
     ImageVector.Builder(name, 24.dp, 24.dp, 24f, 24f)
@@ -225,7 +343,7 @@ object Icons {
 /** Optional fixed top banner (active call or voice player) rendered directly below every [Screen]'s top app bar. */
 val LocalVoicePlayerBar = compositionLocalOf<(@Composable () -> Unit)?> { null }
 
-/** A white full-screen column under the Messages-style bar. */
+/** Full-screen column under the Messages-style bar. */
 @Composable
 fun Screen(
     title: String,
@@ -238,7 +356,8 @@ fun Screen(
     actions: @Composable RowScope.() -> Unit = {},
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    Column(Modifier.fillMaxSize().background(Color.White)) {
+    val palette = LocalStillPalette.current
+    Column(Modifier.fillMaxSize().background(palette.canvas)) {
         Row(Modifier.fillMaxWidth().height(64.dp).padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
             if (onBack != null) {
                 BarAction(Icons.Back, stringResource(R.string.back), onBack)
@@ -258,7 +377,7 @@ fun Screen(
     }
 }
 
-/** A white full-screen column whose 64dp top app bar hosts a live search input in place of the title. */
+/** Full-screen column whose 64dp top app bar hosts a live search input in place of the title. */
 @Composable
 fun SearchBarScreen(
     query: String,
@@ -267,9 +386,10 @@ fun SearchBarScreen(
     onBack: () -> Unit,
     content: @Composable ColumnScope.() -> Unit,
 ) {
+    val palette = LocalStillPalette.current
     val focusRequester = remember { FocusRequester() }
     LaunchedEffect(Unit) { focusRequester.requestFocus() }
-    Column(Modifier.fillMaxSize().background(Color.White)) {
+    Column(Modifier.fillMaxSize().background(palette.canvas)) {
         Row(
             Modifier.fillMaxWidth().height(64.dp).padding(horizontal = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -290,8 +410,15 @@ fun SearchBarScreen(
                     )
                 },
                 colors = TextFieldDefaultsMMD.colors(
-                    focusedIndicatorColor = Color.White,
-                    unfocusedIndicatorColor = Color.White,
+                    focusedTextColor = palette.ink,
+                    unfocusedTextColor = palette.ink,
+                    focusedPlaceholderColor = palette.muted,
+                    unfocusedPlaceholderColor = palette.muted,
+                    cursorColor = palette.ink,
+                    focusedContainerColor = palette.canvas,
+                    unfocusedContainerColor = palette.canvas,
+                    focusedIndicatorColor = palette.canvas,
+                    unfocusedIndicatorColor = palette.canvas,
                 ),
             )
             if (query.isNotEmpty()) {
@@ -313,9 +440,10 @@ fun BarAction(icon: ImageVector, label: String, onClick: () -> Unit) {
 /** The filled "+" of the Messages list: the one primary action on a screen. */
 @Composable
 fun BarPrimary(icon: ImageVector, label: String, onClick: () -> Unit) {
+    val palette = LocalStillPalette.current
     Box(Modifier.size(52.dp).clickable(onClick = onClick), contentAlignment = Alignment.Center) {
-        Box(Modifier.size(42.dp).background(Color.Black, RoundedCornerShape(10.dp)), contentAlignment = Alignment.Center) {
-            Icon(icon, label, Modifier.size(26.dp), tint = Color.White)
+        Box(Modifier.size(42.dp).background(palette.ink, RoundedCornerShape(10.dp)), contentAlignment = Alignment.Center) {
+            Icon(icon, label, Modifier.size(26.dp), tint = palette.canvas)
         }
     }
 }
@@ -323,8 +451,9 @@ fun BarPrimary(icon: ImageVector, label: String, onClick: () -> Unit) {
 /** A 40dp outlined box like the Messages send button, inside a full 48dp tap target. */
 @Composable
 fun SquareButton(icon: ImageVector, description: String, onClick: () -> Unit) {
+    val palette = LocalStillPalette.current
     Box(Modifier.size(48.dp).clickable(onClick = onClick), contentAlignment = Alignment.Center) {
-        Box(Modifier.size(40.dp).border(2.dp, Color.Black, RoundedCornerShape(11.dp)), contentAlignment = Alignment.Center) {
+        Box(Modifier.size(40.dp).border(2.dp, palette.ink, RoundedCornerShape(11.dp)), contentAlignment = Alignment.Center) {
             Icon(icon, description, Modifier.size(24.dp))
         }
     }
@@ -333,9 +462,10 @@ fun SquareButton(icon: ImageVector, description: String, onClick: () -> Unit) {
 /** The dotted rule between list rows in Messages, inset from both edges. */
 @Composable
 fun DottedDivider() {
+    val palette = LocalStillPalette.current
     Canvas(Modifier.fillMaxWidth().padding(horizontal = 16.dp).height(1.dp)) {
         drawLine(
-            Color.Black, Offset(0f, size.height / 2), Offset(size.width, size.height / 2), strokeWidth = size.height,
+            palette.ink, Offset(0f, size.height / 2), Offset(size.width, size.height / 2), strokeWidth = size.height,
             pathEffect = PathEffect.dashPathEffect(floatArrayOf(2f, 3f)),
         )
     }
@@ -382,14 +512,31 @@ fun ChoiceRow(title: String, selected: Boolean, onClick: () -> Unit) =
 
 @Composable
 fun PrimaryButton(text: String, modifier: Modifier = Modifier, enabled: Boolean = true, onClick: () -> Unit) {
-    ButtonMMD(onClick, modifier.height(56.dp), enabled) {
-        TextMMD(text, style = MaterialTheme.typography.titleMedium, maxLines = 1)
+    val palette = LocalStillPalette.current
+    ButtonMMD(
+        onClick = onClick,
+        modifier = modifier.height(56.dp),
+        enabled = enabled,
+        colors = ButtonDefaults.buttonColors(
+            containerColor = palette.ink,
+            contentColor = palette.canvas,
+            disabledContainerColor = palette.ink.copy(alpha = 0.35f),
+            disabledContentColor = palette.canvas.copy(alpha = 0.7f),
+        ),
+    ) {
+        TextMMD(text, style = MaterialTheme.typography.titleMedium, maxLines = 1, color = palette.canvas)
     }
 }
 
 @Composable
 fun SecondaryButton(text: String, modifier: Modifier = Modifier, enabled: Boolean = true, onClick: () -> Unit) {
-    OutlinedButtonMMD(onClick, modifier.height(56.dp), enabled) {
-        TextMMD(text, style = MaterialTheme.typography.titleMedium, maxLines = 1)
+    val palette = LocalStillPalette.current
+    OutlinedButtonMMD(
+        onClick = onClick,
+        modifier = modifier.height(56.dp),
+        enabled = enabled,
+        border = BorderStroke(2.dp, if (enabled) palette.ink else palette.ink.copy(alpha = 0.35f)),
+    ) {
+        TextMMD(text, style = MaterialTheme.typography.titleMedium, maxLines = 1, color = palette.ink)
     }
 }

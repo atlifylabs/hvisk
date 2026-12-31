@@ -188,7 +188,7 @@ fun ConversationListScreen(
                             )
                             Spacer(Modifier.width(8.dp))
                             // Unread is a solid dot and a bold preview, never a colour.
-                            if (unread) Box(Modifier.padding(end = 6.dp).size(10.dp).background(Color.Black, CircleShape))
+                            if (unread) Box(Modifier.padding(end = 6.dp).size(10.dp).background(LocalStillPalette.current.ink, CircleShape))
                             TextMMD(thread.time, style = MaterialTheme.typography.bodySmall)
                         }
                         TextMMD(
@@ -381,13 +381,14 @@ fun ConversationScreen(
                 }
             }
             if (topBanner != null || showGroupCallBanner) {
+                val palette = LocalStillPalette.current
                 // Overlay active call, voice player, and group call join banners at the top of the
                 // message viewport so async peeks and playback/call transitions never shift messages.
                 Column(
                     Modifier
                         .fillMaxWidth()
                         .align(Alignment.TopCenter)
-                        .background(Color.White)
+                        .background(palette.canvas)
                         .pointerInput(Unit) { detectTapGestures {} },
                 ) {
                     topBanner?.invoke()
@@ -413,7 +414,7 @@ fun ConversationScreen(
                             Spacer(Modifier.width(8.dp))
                             Box(
                                 Modifier
-                                    .border(2.dp, Color.Black, RoundedCornerShape(8.dp))
+                                    .border(2.dp, palette.ink, RoundedCornerShape(8.dp))
                                     .padding(horizontal = 14.dp, vertical = 6.dp),
                                 contentAlignment = Alignment.Center,
                             ) {
@@ -434,7 +435,7 @@ fun ConversationScreen(
             val banner = if (editing != null) stringResource(R.string.editing) else replyingTo
             if (banner != null) {
                 Row(Modifier.fillMaxWidth().height(48.dp).padding(start = 16.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Box(Modifier.width(2.dp).height(28.dp).background(Color.Black))
+                    Box(Modifier.width(2.dp).height(28.dp).background(LocalStillPalette.current.ink))
                     TextMMD(banner, Modifier.weight(1f).padding(start = 8.dp), style = MaterialTheme.typography.bodyMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     BarAction(Icons.Close, stringResource(R.string.cancel), if (editing != null) onCancelEdit else onCancelReply)
                 }
@@ -509,15 +510,16 @@ private fun Bubble(
         }
         // Direction is carried by border weight and corner, never by fill.
         // Long-press anywhere on a bubble (text, photo, voice note, or file) vibrates and opens message actions.
+        val palette = LocalStillPalette.current
         Column(
             Modifier
-                .border(if (item.outgoing) 2.dp else 1.dp, Color.Black, shape)
+                .border(if (item.outgoing) 2.dp else 1.dp, palette.ink, shape)
                 .combinedClickable(onClick = onDismissKeyboard, onLongClick = openMessage)
                 .padding(10.dp, 8.dp),
         ) {
             if (item.quote != null) {
                 Row(Modifier.padding(bottom = 6.dp).height(IntrinsicSize.Min)) {
-                    Box(Modifier.width(2.dp).fillMaxHeight().background(Color.Black))
+                    Box(Modifier.width(2.dp).fillMaxHeight().background(palette.ink))
                     TextMMD(item.quote, Modifier.padding(start = 8.dp), style = MaterialTheme.typography.bodyMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
                 }
             }
@@ -557,7 +559,7 @@ private fun Bubble(
                     Modifier
                         .fillMaxWidth()
                         .heightIn(min = 48.dp)
-                        .border(2.dp, Color.Black, RoundedCornerShape(8.dp))
+                        .border(2.dp, palette.ink, RoundedCornerShape(8.dp))
                         .combinedClickable(onClick = { onOpenCallLink(item.callLinkUrl) }, onLongClick = openMessage)
                         .padding(horizontal = 14.dp, vertical = 10.dp),
                     horizontalArrangement = Arrangement.Center,
@@ -577,7 +579,7 @@ private fun Bubble(
             Spacer(Modifier.height(4.dp))
             Box(
                 Modifier
-                    .border(1.dp, Color.Black, RoundedCornerShape(12.dp))
+                    .border(1.dp, palette.ink, RoundedCornerShape(12.dp))
                     .combinedClickable(onClick = onDismissKeyboard, onLongClick = openMessage)
                     .padding(8.dp, 2.dp),
             ) {
@@ -643,7 +645,20 @@ private fun Composer(
                 keyboardActions = KeyboardActions(onSend = { send() }),
                 maxLines = 4,
                 // Borderless, like Messages: the rules above and below already bound the composer.
-                colors = TextFieldDefaultsMMD.colors(focusedIndicatorColor = Color.White, unfocusedIndicatorColor = Color.White),
+                colors = run {
+                    val palette = LocalStillPalette.current
+                    TextFieldDefaultsMMD.colors(
+                        focusedTextColor = palette.ink,
+                        unfocusedTextColor = palette.ink,
+                        focusedPlaceholderColor = palette.muted,
+                        unfocusedPlaceholderColor = palette.muted,
+                        cursorColor = palette.ink,
+                        focusedContainerColor = palette.canvas,
+                        unfocusedContainerColor = palette.canvas,
+                        focusedIndicatorColor = palette.canvas,
+                        unfocusedIndicatorColor = palette.canvas,
+                    )
+                },
             )
             if (justOpened && !focused && draft.isEmpty()) DrawnCursor()
         }
@@ -839,13 +854,14 @@ private fun VoiceSpeedChip(
             ),
         contentAlignment = Alignment.Center,
     ) {
+        val palette = LocalStillPalette.current
         Box(
             Modifier
                 .widthIn(min = 50.dp)
                 .height(34.dp)
                 .then(
-                    if (speedActive) Modifier.background(Color.Black, RoundedCornerShape(8.dp))
-                    else Modifier.border(1.5.dp, Color.Black, RoundedCornerShape(8.dp)),
+                    if (speedActive) Modifier.background(palette.ink, RoundedCornerShape(8.dp))
+                    else Modifier.border(1.5.dp, palette.ink, RoundedCornerShape(8.dp)),
                 )
                 .padding(horizontal = 8.dp),
             contentAlignment = Alignment.Center,
@@ -854,7 +870,7 @@ private fun VoiceSpeedChip(
                 speedLabel,
                 style = MaterialTheme.typography.titleSmall.copy(fontFeatureSettings = "tnum"),
                 fontWeight = FontWeight.Bold,
-                color = if (speedActive) Color.White else Color.Black,
+                color = if (speedActive) palette.canvas else palette.ink,
                 maxLines = 1,
             )
         }
@@ -881,7 +897,7 @@ fun VoicePlayerBar(
         durationMs > 0 -> formatVoiceRemaining(positionMs, durationMs)
         else -> stringResource(R.string.voice_note)
     }
-    Column(Modifier.fillMaxWidth().background(Color.White).pointerInput(Unit) { detectTapGestures {} }) {
+    Column(Modifier.fillMaxWidth().background(LocalStillPalette.current.canvas).pointerInput(Unit) { detectTapGestures {} }) {
         Row(
             Modifier.fillMaxWidth().height(56.dp).padding(horizontal = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -960,6 +976,7 @@ private fun VoiceProgressBar(
             },
         contentAlignment = Alignment.Center,
     ) {
+        val inkColor = LocalStillPalette.current.ink
         Canvas(Modifier.fillMaxSize()) {
             val pad = 6.dp.toPx()
             val y = size.height / 2f
@@ -968,7 +985,7 @@ private fun VoiceProgressBar(
             val currentX = startX + (endX - startX) * fraction
             if (currentX < endX) {
                 drawLine(
-                    color = Color.Black,
+                    color = inkColor,
                     start = Offset(currentX, y),
                     end = Offset(endX, y),
                     strokeWidth = 2.dp.toPx(),
@@ -977,14 +994,14 @@ private fun VoiceProgressBar(
             }
             if (currentX > startX) {
                 drawLine(
-                    color = Color.Black,
+                    color = inkColor,
                     start = Offset(startX, y),
                     end = Offset(currentX, y),
                     strokeWidth = 4.dp.toPx(),
                     cap = StrokeCap.Round,
                 )
             }
-            drawCircle(color = Color.Black, radius = 6.dp.toPx(), center = Offset(currentX, y))
+            drawCircle(color = inkColor, radius = 6.dp.toPx(), center = Offset(currentX, y))
         }
     }
 }
@@ -1017,7 +1034,7 @@ private fun DrawnCursor() {
             on = !on
         }
     }
-    if (on) Box(Modifier.padding(start = 16.dp).size(2.dp, 25.dp).background(Color.Black))
+    if (on) Box(Modifier.padding(start = 16.dp).size(2.dp, 25.dp).background(LocalStillPalette.current.ink))
 }
 
 data class MessageActionsUi(
@@ -1166,9 +1183,10 @@ fun CallScreen(
     val audioOutlined = state.hasMultipleAudio && state.audioKind == CallAudioKindUi.Earpiece
 
     if (state.isMultiParty && !state.incoming) {
+        val palette = LocalStillPalette.current
         // Compact header + single-row bottom controls so the participant roster and host approval bar
         // have generous room on Kompakt's 480x800 E-Ink screen.
-        Column(Modifier.fillMaxSize().background(Color.White)) {
+        Column(Modifier.fillMaxSize().background(palette.canvas)) {
             Row(
                 Modifier.fillMaxWidth().height(64.dp).padding(horizontal = 4.dp),
                 verticalAlignment = Alignment.CenterVertically,
@@ -1208,7 +1226,7 @@ fun CallScreen(
                     Modifier
                         .fillMaxWidth()
                         .padding(horizontal = 12.dp, vertical = 8.dp)
-                        .border(2.dp, Color.Black, RoundedCornerShape(10.dp))
+                        .border(2.dp, palette.ink, RoundedCornerShape(10.dp))
                         .padding(10.dp),
                 ) {
                     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
@@ -1330,8 +1348,8 @@ fun CallScreen(
                                     Modifier
                                         .heightIn(min = 48.dp)
                                         .then(
-                                            if (confirming) Modifier.background(Color.Black, RoundedCornerShape(8.dp))
-                                            else Modifier.border(1.dp, Color.Black, RoundedCornerShape(8.dp)),
+                                            if (confirming) Modifier.background(palette.ink, RoundedCornerShape(8.dp))
+                                            else Modifier.border(1.dp, palette.ink, RoundedCornerShape(8.dp)),
                                         )
                                         .clickable {
                                             if (confirming) {
@@ -1348,7 +1366,7 @@ fun CallScreen(
                                         if (confirming) stringResource(R.string.confirm_remove) else stringResource(R.string.remove),
                                         style = MaterialTheme.typography.bodySmall,
                                         fontWeight = FontWeight.Bold,
-                                        color = if (confirming) Color.White else Color.Black,
+                                        color = if (confirming) palette.canvas else palette.ink,
                                     )
                                 }
                             }
@@ -1372,7 +1390,7 @@ fun CallScreen(
         return
     }
 
-    Column(Modifier.fillMaxSize().background(Color.White), horizontalAlignment = Alignment.CenterHorizontally) {
+    Column(Modifier.fillMaxSize().background(LocalStillPalette.current.canvas), horizontalAlignment = Alignment.CenterHorizontally) {
         if (!state.incoming && onMinimize != null) {
             Row(Modifier.fillMaxWidth().height(64.dp).padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                 BarAction(Icons.Back, stringResource(R.string.back), onMinimize)
@@ -1424,7 +1442,7 @@ fun CallAudioScreen(options: List<CallAudioOption>, selectedId: Int, onSelect: (
 /** Slim top bar shown while browsing messages during an active voice call; tap to return to the call. */
 @Composable
 fun ActiveCallBar(name: String, status: String, onReturn: () -> Unit) {
-    Column(Modifier.fillMaxWidth().background(Color.White).clickable(onClick = onReturn)) {
+    Column(Modifier.fillMaxWidth().background(LocalStillPalette.current.canvas).clickable(onClick = onReturn)) {
         Row(
             Modifier.fillMaxWidth().height(48.dp).padding(horizontal = 16.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -1461,16 +1479,17 @@ private fun CallButton(
     compact: Boolean = false,
     onClick: () -> Unit,
 ) {
+    val palette = LocalStillPalette.current
     val circleSize = if (compact) 58.dp else 72.dp
     val iconSize = if (compact) 28.dp else 36.dp
     val width = if (compact) 96.dp else 112.dp
     Column(Modifier.width(width).clickable(onClick = onClick), horizontalAlignment = Alignment.CenterHorizontally) {
         Box(
             Modifier.size(circleSize)
-                .then(if (filled) Modifier.background(Color.Black, CircleShape) else if (outlined) Modifier.border(2.dp, Color.Black, CircleShape) else Modifier),
+                .then(if (filled) Modifier.background(palette.ink, CircleShape) else if (outlined) Modifier.border(2.dp, palette.ink, CircleShape) else Modifier),
             contentAlignment = Alignment.Center,
         ) {
-            Icon(icon, null, Modifier.size(iconSize).then(if (lowered) Modifier.rotate(135f) else Modifier), tint = if (filled) Color.White else Color.Black)
+            Icon(icon, null, Modifier.size(iconSize).then(if (lowered) Modifier.rotate(135f) else Modifier), tint = if (filled) palette.canvas else palette.ink)
         }
         TextMMD(label, Modifier.padding(top = 6.dp), style = MaterialTheme.typography.bodyMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }

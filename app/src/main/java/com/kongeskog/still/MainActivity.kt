@@ -1,5 +1,6 @@
 package com.kongeskog.still
 
+import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
@@ -11,6 +12,7 @@ import androidx.activity.compose.setContent
 import androidx.compose.foundation.IndicationNodeFactory
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.interaction.InteractionSource
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -19,7 +21,10 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.node.DelegatableNode
+import androidx.core.view.WindowInsetsControllerCompat
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -29,7 +34,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
-import com.mudita.mmd.ThemeMMD
+import com.kongeskog.still.ui.StillAppearance
+import com.kongeskog.still.ui.StillTheme
 import com.kongeskog.still.bridge.LinkDeviceResult
 import com.kongeskog.still.bridge.LinkState
 import com.kongeskog.still.bridge.SignalClient
@@ -163,8 +169,31 @@ private sealed interface Nav {
 }
 
 class MainActivity : ComponentActivity() {
+    private val uiPrefs by lazy { getSharedPreferences("still_ui_prefs", Context.MODE_PRIVATE) }
+    private var appearanceState by mutableStateOf(StillAppearance.SYSTEM)
+    private var intentDarkOverride by mutableStateOf<Boolean?>(null)
+
+    private fun readDarkOverride(intent: Intent?): Boolean? {
+        if (intent == null) return null
+        if (intent.hasExtra("dark")) return intent.getBooleanExtra("dark", false)
+        return when (intent.getStringExtra("theme")?.lowercase()) {
+            "dark" -> true
+            "light" -> false
+            else -> null
+        }
+    }
+
+    private fun cycleAppearance() {
+        val next = appearanceState.next()
+        appearanceState = next
+        intentDarkOverride = null
+        uiPrefs.edit().putString("appearance_mode", next.key).apply()
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        appearanceState = StillAppearance.fromKey(uiPrefs.getString("appearance_mode", null))
+        intentDarkOverride = readDarkOverride(intent)
         clearOpenCache(this)
         clearOutboxCache(this)
         takeIntent(intent)
@@ -172,7 +201,18 @@ class MainActivity : ComponentActivity() {
         AttachmentMedia.readBytes = client::readAttachmentBytes
         AttachmentMedia.probeDurationMs = { path -> probeAudioDurationMs(path, client::readAttachmentBytes) }
         setContent {
-            ThemeMMD {
+            val isDark = intentDarkOverride ?: appearanceState.resolveDark(isSystemInDarkTheme())
+            LaunchedEffect(isDark) {
+                val barColor = if (isDark) Color.Black.toArgb() else Color.White.toArgb()
+                @Suppress("DEPRECATION")
+                window.statusBarColor = barColor
+                @Suppress("DEPRECATION")
+                window.navigationBarColor = barColor
+                val ctrl = WindowInsetsControllerCompat(window, window.decorView)
+                ctrl.isAppearanceLightStatusBars = !isDark
+                ctrl.isAppearanceLightNavigationBars = !isDark
+            }
+            StillTheme(appearance = appearanceState, darkOverride = intentDarkOverride) {
                 CompositionLocalProvider(LocalIndication provides NoIndication) {
                     var loaded by remember { mutableStateOf(false) }
                     LaunchedEffect(Unit) {
@@ -336,6 +376,7 @@ class MainActivity : ComponentActivity() {
         if (answerCall) requestedAnswerCall.value = true
         val id = intent?.getLongExtra(SignalClient.EXTRA_THREAD, 0L) ?: 0L
         if (id > 0 && !showCall) requestedThread.value = id
+        readDarkOverride(intent)?.let { intentDarkOverride = it }
         val dataUri = intent?.data?.toString()
         if (dataUri != null && CallLinks.isCallLink(dataUri)) {
             requestedCallLink.value = dataUri
@@ -1707,6 +1748,7 @@ class MainActivity : ComponentActivity() {
             }
             override fun enterSends(on: Boolean) = client.update { it.copy(enterSends = on) }
             override fun largeText(on: Boolean) = client.update { it.copy(largeText = on) }
+            override fun cycleAppearance() = this@MainActivity.cycleAppearance()
             override fun checks() = onChecks()
             override fun transferHistory() = onRelink()
             override fun makeMain() = onMakeMain()
@@ -1746,6 +1788,7 @@ class MainActivity : ComponentActivity() {
                 ringtoneUri = ringtoneSel.uri,
                 systemRingtones = systemRingtones,
                 enterSends = settings.enterSends, largeText = settings.largeText,
+                appearanceLabel = appearanceState.label,
             ),
             actions, onBack, onOpen,
         )

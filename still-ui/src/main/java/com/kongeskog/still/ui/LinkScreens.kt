@@ -110,6 +110,8 @@ fun QrCode(text: String, modifier: Modifier = Modifier) {
         QRCodeWriter().encode(text, BarcodeFormat.QR_CODE, 0, 0, mapOf(EncodeHintType.MARGIN to 2))
     }
     Canvas(modifier) {
+        // Keep a crisp white quiet zone behind QR modules even in Dark mode so cameras scan reliably.
+        drawRect(Color.White)
         val cell = (size.minDimension / matrix.width).toInt().coerceAtLeast(1).toFloat()
         val origin = ((size.minDimension - cell * matrix.width) / 2).toInt().toFloat()
         for (y in 0 until matrix.height) {
