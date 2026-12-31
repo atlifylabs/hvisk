@@ -1,8 +1,7 @@
 name: Sync Mudita Forum Release
 
+# Manual-only until ready to publish Hvisk listing updates on forum.mudita.com
 on:
-  release:
-    types: [published]
   workflow_dispatch:
     inputs:
       tag:

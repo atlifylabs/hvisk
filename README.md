@@ -1,4 +1,6 @@
-# Still
+# Hvisk
+
+*Formerly Still — part of [Atlify Labs](https://atlify.com) (`GPL-3.0`).*
 
 A Signal client for the Mudita Kompakt,
 designed for its E Ink screen. It talks to the real Signal service, so you keep your number
@@ -14,7 +16,7 @@ Still is **unofficial**. It is not made, endorsed or supported by Signal or by M
 - This is early software, used daily by one person. Parts of it have had little or no
   testing. Don't make it your only way to reach someone who matters until you have tried it
   alongside the official app.
-- Installing means sideloading an APK over USB, from the [releases page](https://github.com/kongeskog/still/releases) or built yourself.
+- Installing means sideloading an APK over USB, from the [releases page](https://github.com/atlifylabs/hvisk/releases) or built yourself.
 
 ## Screenshots
 

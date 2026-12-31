@@ -9,5 +9,10 @@ dependencyResolutionManagement {
         }
     }
 }
-rootProject.name = "still"
+rootProject.name = "hvisk"
 include(":app", ":still-ui", ":signal-bridge")
+
+val localAtlifyAndroid = file("../android")
+if (localAtlifyAndroid.exists() && System.getenv("CI") == null) {
+    includeBuild(localAtlifyAndroid)
+}
