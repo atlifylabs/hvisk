@@ -1,4 +1,4 @@
-name: Release APK
+name: Release
 
 on:
   push:
@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Existing or new release tag to attach the APK to (e.g. v0.2.2).'
+        description: 'Existing or new release tag to publish (e.g. v0.3.0)'
         required: false
         default: ''
 
@@ -15,8 +15,8 @@ permissions:
   contents: write
 
 jobs:
-  release:
-    name: Build & publish signed APK
+  android:
+    name: Build, test & publish signed APK
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -31,6 +31,9 @@ jobs:
         uses: dtolnay/rust-toolchain@stable
         with:
           targets: aarch64-linux-android,x86_64-linux-android
+
+      - name: Ensure Android Rust targets on active toolchain
+        run: rustup target add aarch64-linux-android x86_64-linux-android
 
       - name: Cache Cargo registry & build artifacts
         uses: actions/cache@v4
@@ -47,12 +50,12 @@ jobs:
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: "17"
+          java-version: '17'
 
-      - name: Setup Gradle 8.10.2
+      - name: Setup Gradle 8.11.1
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: "8.10.2"
+          gradle-version: '8.11.1'
 
       - name: Install Android NDK & SDK components
         run: |
@@ -73,29 +76,31 @@ jobs:
       - name: Build & sign Android release APK
         id: build
         env:
-          STILL_KEYSTORE_B64: ${{ secrets.STILL_KEYSTORE_B64 }}
-          STILL_KEYSTORE_ALIAS: ${{ secrets.STILL_KEYSTORE_ALIAS }}
-          STILL_KEYSTORE_PASSWORD: ${{ secrets.STILL_KEYSTORE_PASSWORD }}
-          STILL_SIGNING_LINEAGE_B64: ${{ secrets.STILL_SIGNING_LINEAGE_B64 }}
+          HVISK_KEYSTORE_B64: ${{ secrets.HVISK_KEYSTORE_B64 }}
+          HVISK_KEYSTORE_ALIAS: ${{ secrets.HVISK_KEYSTORE_ALIAS }}
+          HVISK_KEYSTORE_PASSWORD: ${{ secrets.HVISK_KEYSTORE_PASSWORD }}
+          HVISK_SIGNING_LINEAGE_B64: ${{ secrets.HVISK_SIGNING_LINEAGE_B64 }}
           INPUT_TAG: ${{ inputs.tag }}
         run: |
-          if [ -z "$STILL_KEYSTORE_B64" ] || [ -z "$STILL_KEYSTORE_PASSWORD" ]; then
-            echo "Release signing secrets are not configured." >&2
+          set -euo pipefail
+          if [ -z "$HVISK_KEYSTORE_B64" ] || [ -z "$HVISK_KEYSTORE_PASSWORD" ]; then
+            echo "ERROR: Hvisk release signing secrets (HVISK_KEYSTORE_*) are not configured." >&2
             exit 1
           fi
-          printf '%s' "$STILL_KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/release.keystore"
+          printf '%s' "$HVISK_KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/release.keystore"
           LINEAGE_LINE=""
-          if [ -n "$STILL_SIGNING_LINEAGE_B64" ]; then
-            printf '%s' "$STILL_SIGNING_LINEAGE_B64" | base64 -d > "$RUNNER_TEMP/release.lineage"
+          if [ -n "$HVISK_SIGNING_LINEAGE_B64" ]; then
+            printf '%s' "$HVISK_SIGNING_LINEAGE_B64" | base64 -d > "$RUNNER_TEMP/release.lineage"
             LINEAGE_LINE="still.signing.lineage=$RUNNER_TEMP/release.lineage"
           fi
           cat > local.properties <<EOF
           sdk.dir=$ANDROID_HOME
           still.keystore.path=$RUNNER_TEMP/release.keystore
-          still.keystore.alias=${STILL_KEYSTORE_ALIAS:-still}
-          still.keystore.password=$STILL_KEYSTORE_PASSWORD
+          still.keystore.alias=${HVISK_KEYSTORE_ALIAS:-still}
+          still.keystore.password=$HVISK_KEYSTORE_PASSWORD
           ${LINEAGE_LINE}
           EOF
+          export RUSTFLAGS="--remap-path-prefix=$HOME=/build --remap-path-prefix=${{ github.workspace }}=/build"
           ./tools/release-apk.sh
 
           VERSION_NAME="$(grep -E '^\s*versionName\s*=' app/build.gradle.kts | head -1 | sed -E 's/.*"([^"]+)".*/\1/')"
@@ -104,59 +109,30 @@ jobs:
             TAG="v${VERSION_NAME}"
           fi
           VER="${TAG#v}"
-          APK="dist/still-${VERSION_NAME}.apk"
-          TARGET_APK="dist/still-${VER}.apk"
-          if [ "$APK" != "$TARGET_APK" ]; then
-            cp "$APK" "$TARGET_APK"
-          fi
-          SHA="$(sha256sum "$TARGET_APK" | awk '{print $1}')"
+          TARGET_APK="dist/hvisk-${VER}-android.apk"
+          cp "dist/still-${VERSION_NAME}.apk" "$TARGET_APK"
+          (cd dist && sha256sum "hvisk-${VER}-android.apk" > SHA256SUMS.txt)
           echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
           echo "ver=${VER}" >> "$GITHUB_OUTPUT"
           echo "apk=${TARGET_APK}" >> "$GITHUB_OUTPUT"
-          echo "sha=${SHA}" >> "$GITHUB_OUTPUT"
 
       - name: Clean up temporary signing materials
         if: always()
         run: rm -f local.properties "$RUNNER_TEMP/release.keystore" "$RUNNER_TEMP/release.lineage"
 
       - name: Publish GitHub Release
-        if: startsWith(github.ref, 'refs/tags/v') || inputs.tag != ''
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ steps.build.outputs.tag }}
           VER: ${{ steps.build.outputs.ver }}
           APK: ${{ steps.build.outputs.apk }}
-          SHA: ${{ steps.build.outputs.sha }}
         run: |
+          set -euo pipefail
           if gh release view "$TAG" --repo "${{ github.repository }}" >/dev/null 2>&1; then
-            gh release upload "$TAG" "$APK" --repo "${{ github.repository }}" --clobber
+            gh release upload "$TAG" "$APK" dist/SHA256SUMS.txt --repo "${{ github.repository }}" --clobber
           else
-            gh release create "$TAG" "$APK" --repo "${{ github.repository }}" \
-              --title "Still ${VER}" \
+            gh release create "$TAG" "$APK" dist/SHA256SUMS.txt \
+              --repo "${{ github.repository }}" \
+              --title "Hvisk ${VER}" \
               --generate-notes
           fi
-
-      - name: Update Mudita Forum Community App listing
-        if: startsWith(github.ref, 'refs/tags/v') || inputs.tag != ''
-        env:
-          GH_TOKEN: ${{ github.token }}
-          TAG: ${{ steps.build.outputs.tag }}
-          VER: ${{ steps.build.outputs.ver }}
-          SHA: ${{ steps.build.outputs.sha }}
-          MUDITA_FORUM_TOPIC_ID: ${{ vars.MUDITA_FORUM_TOPIC_ID || '16492' }}
-          MUDITA_FORUM_COOKIE: ${{ secrets.MUDITA_FORUM_COOKIE }}
-          MUDITA_FORUM_USER_API_KEY: ${{ secrets.MUDITA_FORUM_USER_API_KEY }}
-        run: |
-          if [ -z "$MUDITA_FORUM_COOKIE" ] && [ -z "$MUDITA_FORUM_USER_API_KEY" ]; then
-            echo "Skipping Mudita Forum update (neither MUDITA_FORUM_COOKIE nor MUDITA_FORUM_USER_API_KEY secret is set)."
-            exit 0
-          fi
-          NOTES_FILE="$RUNNER_TEMP/release-notes.md"
-          gh release view "$TAG" --repo "${{ github.repository }}" --json body -q .body > "$NOTES_FILE"
-          APK_URL="https://github.com/${{ github.repository }}/releases/download/${TAG}/still-${VER}.apk"
-          python3 tools/update-forum-release.py \
-            --topic-id "$MUDITA_FORUM_TOPIC_ID" \
-            --version "$VER" \
-            --apk-url "$APK_URL" \
-            --checksum "$SHA" \
-            --notes-file "$NOTES_FILE"
