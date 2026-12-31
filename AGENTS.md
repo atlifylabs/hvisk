@@ -1,9 +1,14 @@
-# Hvisk — Repository Agent Rules
+# AGENTS.md — `atlifylabs/hvisk`
 
-Follow [`atlifylabs/standards`](https://github.com/atlifylabs/standards) and [`CLAUDE.md`](./CLAUDE.md).
+Inherits global rules from [`../standards/AGENTS.md`](../standards/AGENTS.md) and visual tokens from [`../standards/DESIGN.md`](../standards/DESIGN.md).
 
-- **Name:** Hvisk (*whisper* in Norwegian; formerly Still) — E-Ink Signal Client by Atlify Labs
-- **License:** **GPL-3.0** (strictly isolated from `Apache-2.0` Atlify repos due to `libsignal`/`signal-cli`)
-- **Live Device 1 Safety (CRITICAL):** Keep `applicationId = "com.kongeskog.still"`, existing release keystore, and Room migrations untouched. Never uninstall; install with `adb install -r`. Never send test messages to real contacts or groups (Note to Self only).
-- **Zero-PII Logging:** Never log message text, phone numbers, or contact names.
-- **Privacy:** Commit strictly as `kongeskog <330192975+kongeskog@users.noreply.github.com>`.
+## Build & Test
+- License: **GPL-3.0** (required by Signal `libsignal` + `RingRTC` AGPL-3.0). Do not relicense to Apache-2.0.
+- Rust core: `cd rust && cargo fmt --all -- --check && cargo clippy --workspace --all-targets -- -D warnings && cargo test --workspace`.
+- Kotlin FFI: pin `boltffi` `0.32.1` (`cd rust/crates/still-ffi && boltffi generate kotlin`).
+- Android UI & app: `gradle :still-ui:testReleaseUnitTest :app:assembleDebug` (or `:app:assembleRelease` with prebuilt arm64 `libstill_ffi.so`).
+
+## Repo Invariants
+- **Preserve `applicationId = "com.kongeskog.still"`** and all Room/SQLCipher DB migrations. Store UI-only prefs (such as `appearance_mode`) in separate `still_ui_prefs` `SharedPreferences`, never in Signal's encrypted DB.
+- Keep `QrCode` black modules over a `#ffffff` background in Dark mode, `BarPrimary` outlined, and Settings as an open-line gear icon.
+- Never trigger `sync-forum.yml` or capture screenshots of live private Signal chats.
