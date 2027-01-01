@@ -1,4 +1,4 @@
-# Hvisk
+# <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/atlifylabs/standards/main/assets/logos/hvisk-dark.svg"><img src="https://raw.githubusercontent.com/atlifylabs/standards/main/assets/logos/hvisk-light.svg" width="40" height="40" align="center" alt=""></picture> Hvisk
 
 > **Whisper** (*hvisk*) · Minimal monochrome E-Ink Signal client for the Mudita Kompakt backed by Signal's official Rust `libsignal` and `RingRTC` libraries.
 
