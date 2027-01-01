@@ -438,7 +438,7 @@ pub fn parse_device_contacts_stream(data: &[u8]) -> Result<Vec<ContactDetails>> 
 
 // --- Groups v2 ---
 
-/// Decrypted group state needed by Still's `thread` and `group_member` tables.
+/// Decrypted group state needed by Hvisk's `thread` and `group_member` tables.
 #[derive(Debug, Clone)]
 pub struct DecryptedGroupState {
     pub title: Option<String>,
@@ -699,7 +699,7 @@ fn encrypt_group_attribute(
 
 /// Decrypts a group attribute written by an official client.
 ///
-/// Still 0.2.0-0.2.3 wrote attributes without the padding prefix, so those are read as a fallback.
+/// Hvisk 0.2.0-0.2.3 wrote attributes without the padding prefix, so those are read as a fallback.
 /// The two cannot be confused: an unpadded attribute starts with a protobuf tag, which as a
 /// padding length always exceeds the blob.
 fn decrypt_group_attribute_blob(

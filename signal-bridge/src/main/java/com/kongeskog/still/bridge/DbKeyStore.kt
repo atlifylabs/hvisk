@@ -23,7 +23,7 @@ import javax.crypto.SecretKey
 import javax.crypto.spec.GCMParameterSpec
 
 /**
- * Post-quantum-safe symmetric key wrapper for Still's encrypted SQLite database.
+ * Post-quantum-safe symmetric key wrapper for Hvisk's encrypted SQLite database.
  *
  * Uses a hardware-backed Android Keystore **AES-256-GCM** key (StrongBox preferred with TEE
  * fallback; no RSA or EC key wrapping) to seal a 256-bit CSPRNG database key on disk with

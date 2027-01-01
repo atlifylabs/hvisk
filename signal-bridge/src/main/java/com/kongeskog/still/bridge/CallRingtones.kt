@@ -8,13 +8,13 @@ import android.net.Uri
 import android.util.Log
 
 /**
- * Storage, enumeration, and playback for Still's customizable incoming-call ringtone.
+ * Storage, enumeration, and playback for Hvisk's customizable incoming-call ringtone.
  *
  * Supports the device's default ringtone, silent mode, or any built-in phone ringtone from
  * [RingtoneManager] (the same ringtone catalog used by Android / Mudita Kompakt Phone).
  */
 object CallRingtones {
-    private const val TAG = "StillRingtone"
+    private const val TAG = "HviskRingtone"
     private const val PREFS = "still_call_ringtone"
     private const val KEY_MODE = "mode"
     private const val KEY_URI = "uri"

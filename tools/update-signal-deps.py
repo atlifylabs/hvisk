@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check for newer Signal upstream releases and update Still's pinned dependencies.
+"""Check for newer Signal upstream releases and update Hvisk's pinned dependencies.
 
 Tracks:
   1. signalapp/libsignal (rust/Cargo.toml) + its matching signalapp/boring tag
@@ -105,7 +105,7 @@ def latest_ringrtc_maven_version() -> str:
 
 
 def bump_app_version() -> tuple[str, int]:
-    """Increment patch versionName (X.Y.Z -> X.Y.(Z+1)), versionCode (+1), and USER_AGENT Still/X.Y.Z."""
+    """Increment patch versionName (X.Y.Z -> X.Y.(Z+1)), versionCode (+1), and USER_AGENT Hvisk/X.Y.Z."""
     gradle_text = APP_GRADLE.read_text(encoding="utf-8")
     code_m = re.search(r"(\bversionCode\s*=\s*)(\d+)", gradle_text)
     name_m = re.search(r'(\bversionName\s*=\s*")(\d+)\.(\d+)\.(\d+)(")', gradle_text)
@@ -125,12 +125,12 @@ def bump_app_version() -> tuple[str, int]:
         count=1,
     )
     env_text, count = re.subn(
-        r'(pub const USER_AGENT: &str = "Still/)\d+\.\d+\.\d+(";)',
+        r'(pub const USER_AGENT: &str = "Hvisk/)\d+\.\d+\.\d+(";)',
         rf"\g<1>{new_name}\g<2>",
         ENV_RS.read_text(encoding="utf-8"),
     )
     if count != 1:
-        raise RuntimeError("Could not identify a single Still user-agent version")
+        raise RuntimeError("Could not identify a single Hvisk user-agent version")
     APP_GRADLE.write_text(gradle_text, encoding="utf-8")
     ENV_RS.write_text(env_text, encoding="utf-8")
 
@@ -144,7 +144,7 @@ def bump_app_version() -> tuple[str, int]:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Update Signal upstream dependencies in Still.")
+    parser = argparse.ArgumentParser(description="Update Signal upstream dependencies in Hvisk.")
     parser.add_argument("--check", action="store_true", help="Report available updates without modifying files.")
     parser.add_argument("--bump-version", action="store_true", help="Bump patch versionName/versionCode and exit.")
     args = parser.parse_args()

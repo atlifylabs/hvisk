@@ -119,7 +119,7 @@ sealed interface CallLinkDeleteResult {
     data class Failed(val status: Int) : CallLinkDeleteResult
 }
 
-/** The one call Still can be in (1:1, Group, or Call Link). [connectedAt] is set once audio is live. */
+/** The one call Hvisk can be in (1:1, Group, or Call Link). [connectedAt] is set once audio is live. */
 data class CallState(
     val phase: CallPhase = CallPhase.Idle,
     val kind: CallKind = CallKind.Direct,
@@ -1934,7 +1934,7 @@ internal class Calls(
     }
 
     private companion object {
-        const val TAG = "StillCall"
+        const val TAG = "HviskCall"
         val ACTIVE_AUDIO_PHASES = setOf(
             CallPhase.Calling,
             CallPhase.Ringing,

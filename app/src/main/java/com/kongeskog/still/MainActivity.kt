@@ -217,7 +217,7 @@ class MainActivity : ComponentActivity() {
                     var loaded by remember { mutableStateOf(false) }
                     LaunchedEffect(Unit) {
                         runCatching { client.load() }.onFailure {
-                            Log.e("Still", "Could not open Still store: ${it.javaClass.simpleName}")
+                            Log.e("Hvisk", "Could not open Hvisk store: ${it.javaClass.simpleName}")
                         }
                         loaded = true
                     }
@@ -385,7 +385,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onResume() {
         super.onResume()
-        // Any external viewer opened for an ephemeral decrypted file has finished once Still resumes.
+        // Any external viewer opened for an ephemeral decrypted file has finished once Hvisk resumes.
         clearOpenCache(this)
         resumed = true
         resumes.value++
@@ -393,7 +393,7 @@ class MainActivity : ComponentActivity() {
     }
 
     override fun onPause() {
-        // Nothing records or plays once Still is out of sight; voice playback remembers its
+        // Nothing records or plays once Hvisk is out of sight; voice playback remembers its
         // position while releasing decrypted audio buffers from memory.
         if (recorder.since.value != null) recorder.cancel()
         player.pauseAndRelease()
@@ -1818,7 +1818,7 @@ class MainActivity : ComponentActivity() {
         SimpleDateFormat("d MMM", Locale.getDefault()).format(Date(time)) + ", " + android.text.format.DateFormat.getTimeFormat(this).format(Date(time))
 
     /**
-     * Tears down the running connection and relaunches Still on a clean activity stack so
+     * Tears down the running connection and relaunches Hvisk on a clean activity stack so
      * a newly linked or promoted device starts with a fresh Rust core, RingRTC manager, and service.
      */
     private suspend fun restart(client: SignalClient) {

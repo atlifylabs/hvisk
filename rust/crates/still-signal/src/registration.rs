@@ -64,7 +64,7 @@ impl ConnectUnauthChat for TransportRegistrationConnector {
     }
 }
 
-/// Standard capability strings Still advertises on primary registration / sign-up.
+/// Standard capability strings Hvisk advertises on primary registration / sign-up.
 pub fn default_registration_capabilities() -> HashSet<&'static str> {
     HashSet::from([
         "storage",

@@ -55,7 +55,7 @@ const MAX_CONTACTS_SIZE: usize = 50 * 1024 * 1024;
 const PROFILE_MAX_AGE_MS: i64 = 30 * 24 * 3600 * 1000;
 const STORAGE_CHECK_EVERY_MS: i64 = 6 * 3600 * 1000;
 const PINS_RETRY_AFTER_MS: i64 = 5 * 60 * 1000;
-/// Bumped whenever Still adds support for reading new Storage Service fields/records (v2 adds
+/// Bumped whenever Hvisk adds support for reading new Storage Service fields/records (v2 adds
 /// `TYPE_CALL_LINK`, `mutedUntilTimestamp`, `markedUnread`, and exact pin ordering).
 const CURRENT_STORAGE_READ_FORMAT: i64 = 2;
 // ManifestRecord.Identifier.Type
@@ -1336,7 +1336,7 @@ pub fn apply_storage_records(
     Ok((contacts, groups))
 }
 
-/// Still 0.2.0-0.2.3 could not read group titles and timers, and stored groups as fetched without
+/// Hvisk 0.2.0-0.2.3 could not read group titles and timers, and stored groups as fetched without
 /// them. Queues all groups once so existing installs pick both up.
 pub fn requeue_groups_once(store: &StillStore) -> Result<()> {
     store.transaction(|conn| {

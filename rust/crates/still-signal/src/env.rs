@@ -10,7 +10,7 @@ use zkgroup::generic_server_params::GenericServerPublicParams;
 
 use crate::{Result, SignalError};
 
-pub const USER_AGENT: &str = "Still/0.3.0";
+pub const USER_AGENT: &str = "Hvisk/0.3.0";
 pub const LIBRARIES_UPDATED: &str = "2026-12-27";
 
 pub const CHAT_HTTP_HOST: &str = "chat.signal.org";
@@ -93,12 +93,12 @@ mod tests {
         use libsignal_net::env::UserAgent;
         use libsignal_net::infra::AsHttpHeader as _;
 
-        assert!(USER_AGENT.starts_with("Still/"));
+        assert!(USER_AGENT.starts_with("Hvisk/"));
         assert!(!USER_AGENT.contains("Signal-Android"));
 
         let (_, header_val) = UserAgent::with_libsignal_version(USER_AGENT).as_header();
         let full = header_val.to_str().expect("valid ASCII user-agent");
-        assert!(full.starts_with("Still/"));
+        assert!(full.starts_with("Hvisk/"));
         assert!(full.contains(" libsignal/"));
         assert!(!full.contains("Signal-Android"));
     }

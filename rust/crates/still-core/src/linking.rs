@@ -752,7 +752,7 @@ fn build_primary_provision_message(
     })
 }
 
-/// Links another device (e.g. Signal Desktop or another Still device) to this account by sending
+/// Links another device (e.g. Signal Desktop or another Hvisk device) to this account by sending
 /// an encrypted `ProvisionEnvelope` from this phone as the account's primary device.
 ///
 /// When `transfer_history` is true and the scanned QR code advertises `backup5`, this also

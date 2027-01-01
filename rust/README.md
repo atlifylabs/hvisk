@@ -1,6 +1,6 @@
-# Still Rust Core
+# Hvisk Rust Core
 
-This Cargo workspace implements Still's entire Signal client engine, cryptography,
+This Cargo workspace implements Hvisk's entire Signal client engine, cryptography,
 networking, and encrypted local storage in Rust. It compiles into a single native
 library (`libstill_ffi.so`) consumed by the Android `signal-bridge` module over
 [BoltFFI](https://github.com/boltffi/boltffi).

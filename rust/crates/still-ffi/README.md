@@ -1,6 +1,6 @@
 # still-ffi
 
-[BoltFFI](https://github.com/boltffi/boltffi) `cdylib` boundary that compiles Still's Rust
+[BoltFFI](https://github.com/boltffi/boltffi) `cdylib` boundary that compiles Hvisk's Rust
 core into `libstill_ffi.so` and generates the Kotlin bindings consumed by
 [`signal-bridge`](../../../signal-bridge/README.md).
 

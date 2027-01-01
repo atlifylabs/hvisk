@@ -1,6 +1,6 @@
 # signal-bridge
 
-Android library module bridging the Android OS and Still's Rust core (`libstill_ffi.so`).
+Android library module bridging the Android OS and Hvisk's Rust core (`libstill_ffi.so`).
 [`SignalClient`](src/main/java/com/kongeskog/still/bridge/SignalClient.kt) is the sole
 entry point used by the `app` module.
 

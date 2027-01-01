@@ -45,5 +45,5 @@ For a signed release APK (including APK Signature Scheme v3 signing-key rotation
 ```
 
 This packs the `arm64` Rust native library, assembles the release APK, signs it to
-`dist/still-<version>.apk`, and verifies both the APK signature and signing lineage with
+`dist/hvisk-<version>.apk`, and verifies both the APK signature and signing lineage with
 `apksigner`.

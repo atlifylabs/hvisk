@@ -1,4 +1,4 @@
-//! Exact SQLite schema matching Still's Room v12 database
+//! Exact SQLite schema matching Hvisk's Room v12 database
 //! (`signal-bridge/schemas/com.kongeskog.still.bridge.db.StillDatabase/12.json`).
 //!
 //! Opening a freshly created encrypted database creates all 17 tables + indices and sets
@@ -207,7 +207,7 @@ CREATE TABLE IF NOT EXISTS `call_link` (
 
 /// Tables added after v12: conversations marked unread, and pins, flags, and call link
 /// changes made here that the account does not know yet. Creating them needs no version
-/// change, so an older Still can still open the database.
+/// change, so an older Hvisk can still open the database.
 const CREATE_ADDED_SQL: &str = r#"
 CREATE TABLE IF NOT EXISTS `pending_pin` (
     `threadId` INTEGER PRIMARY KEY NOT NULL,
@@ -231,7 +231,7 @@ CREATE TABLE IF NOT EXISTS `pending_call_link` (
 );
 "#;
 
-/// All 17 application tables present in Still Room schema v12.
+/// All 17 application tables present in Hvisk Room schema v12.
 pub const V12_TABLES: &[&str] = &[
     "key_value",
     "identity",

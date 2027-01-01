@@ -1,8 +1,8 @@
-//! Writing Still's narrow per-conversation and call-link changes to Signal's Storage Service.
+//! Writing Hvisk's narrow per-conversation and call-link changes to Signal's Storage Service.
 //!
 //! The order of steps and the checks before a write follow Molly and Signal-Android
 //! (`StorageSyncJob`, `StorageSyncValidations`). Those clients rebuild whole records from their
-//! own settings. Still does not know most of these settings, so it replaces only:
+//! own settings. Hvisk does not know most of these settings, so it replaces only:
 //! - the pin list and Note to Self archived/unread marks in `AccountRecord`,
 //! - `archived`, `markedUnread`, `blocked` (+ `blockedAtTimestamp`), and `mutedUntilTimestamp`
 //!   in existing `ContactRecord` and `GroupV2Record` entries,
@@ -10,7 +10,7 @@
 //!   `adminPasskey` stripped and `deletedAtTimestampMs` set).
 //!
 //! Every other byte of each modified record and of the manifest is copied untouched, including
-//! fields and record types newer than the protos Still knows.
+//! fields and record types newer than the protos Hvisk knows.
 
 use std::collections::{HashMap, HashSet};
 use std::future::Future;
@@ -232,7 +232,7 @@ pub async fn change_pins(
 /// creations/deletions in one atomic Storage Service write. Whatever else is in the records stays
 /// byte-for-byte untouched, and nothing is written if the account already matches.
 ///
-/// Contacts or groups without an existing record are left out (Still does not synthesize contact
+/// Contacts or groups without an existing record are left out (Hvisk does not synthesize contact
 /// or group records). Call links that do not exist remotely yet are inserted as `TYPE_CALL_LINK`
 /// records (or deletion tombstones) so linked devices stay in step.
 pub async fn change_storage(
@@ -318,7 +318,7 @@ pub async fn change_storage(
                 let key = StorageKey::derive_item_key_from_record_ikm(ikm, &item.key);
                 match aes_256_gcm_decrypt_signal(&key, &item.value) {
                     Ok(record) => records.push((item.key, *kind, record.to_vec())),
-                    // A record Still cannot read is not one it changes.
+                    // A record Hvisk cannot read is not one it changes.
                     Err(_) if *kind != Kind::Account => {}
                     Err(e) => return Err(e),
                 }
@@ -576,7 +576,7 @@ impl FlagPatch {
     }
 }
 
-/// The kinds of record Still changes.
+/// The kinds of record Hvisk changes.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum Kind {
     Contact,
@@ -1036,7 +1036,7 @@ fn validate(
     Ok(())
 }
 
-/// Whether an encoded `PinnedConversation` names `target`. One that Still cannot read does not.
+/// Whether an encoded `PinnedConversation` names `target`. One that Hvisk cannot read does not.
 fn names(pin: &[u8], target: &PinTarget) -> bool {
     let identifier = PinnedConversation::decode(pin)
         .ok()
@@ -1124,7 +1124,7 @@ mod tests {
         PinChange { target, pinned }
     }
 
-    /// A field newer than the protos Still knows.
+    /// A field newer than the protos Hvisk knows.
     fn unknown_field() -> Vec<u8> {
         let mut out = Vec::new();
         put_bytes(1999, b"from a newer client", &mut out);
@@ -1167,7 +1167,7 @@ mod tests {
                         raw: ACCOUNT_ID.to_vec(),
                         r#type: TYPE_ACCOUNT,
                     },
-                    // A kind of record newer than the protos Still knows.
+                    // A kind of record newer than the protos Hvisk knows.
                     manifest_record::Identifier {
                         raw: vec![2; 16],
                         r#type: 77,
@@ -1212,7 +1212,7 @@ mod tests {
             payload(fields(&record).unwrap()[0].1).unwrap().to_vec()
         }
 
-        /// Adds records of other kinds, each with a field newer than the protos Still knows.
+        /// Adds records of other kinds, each with a field newer than the protos Hvisk knows.
         fn with(self, records: &[(u8, i32, storage_record::Record)]) -> Self {
             let mut manifest = ManifestRecord::decode(self.manifest_bytes().as_slice()).unwrap();
             {

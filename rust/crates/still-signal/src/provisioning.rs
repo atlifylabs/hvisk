@@ -161,7 +161,7 @@ pub fn encrypt_provision_envelope(
     })
 }
 
-/// Encrypts a linked device name (e.g. `"Still"`) matching Signal-Android `DeviceNameCipher`.
+/// Encrypts a linked device name (e.g. `"Hvisk"`) matching Signal-Android `DeviceNameCipher`.
 pub fn encrypt_device_name(name: &[u8], aci_identity: &IdentityKeyPair) -> Result<Vec<u8>> {
     let mut rng = rand::rng();
     let ephemeral = KeyPair::generate(&mut rng);

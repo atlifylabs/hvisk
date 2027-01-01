@@ -79,7 +79,7 @@ impl ConnectionState {
             Self::Disconnected => "Not connected",
             Self::AuthFailed => "Signed out by Signal. Link again.",
             Self::ClientDeprecated => {
-                "Signal no longer accepts this version. Still needs updating."
+                "Signal no longer accepts this version. Hvisk needs updating."
             }
         }
     }

@@ -16,15 +16,15 @@ Authentication (either env var or CLI flag):
                                session cookie if `/sideloaded-apps/*` returns 403.
 
 Examples:
-  # Dry run against the live Still topic (no auth required):
+  # Dry run against the live Hvisk topic (no auth required):
   python3 tools/update-forum-release.py \\
-    --topic-id 16492 --version 0.2.8 \\
-    --apk-url https://github.com/kongeskog/still/releases/download/v0.2.8/still-0.2.8.apk \\
-    --apk-file dist/still-0.2.8.apk --notes-file notes.md --dry-run
+    --topic-id 16492 --version 0.3.0 \\
+    --apk-url https://github.com/atlifylabs/hvisk/releases/download/v0.3.0/hvisk-0.3.0-android.apk \\
+    --apk-file dist/hvisk-0.3.0-android.apk --notes-file notes.md --dry-run
 
   # Pull URL, checksum, and notes directly from a published GitHub Release:
   MUDITA_FORUM_COOKIE="..." python3 tools/update-forum-release.py \\
-    --topic-id 16492 --from-gh-release v0.2.8
+    --topic-id 16492 --from-gh-release v0.3.0
 """
 
 from __future__ import annotations
@@ -47,7 +47,7 @@ from pathlib import Path
 from typing import Any
 
 FORUM_BASE = "https://forum.mudita.com"
-USER_AGENT = "Still-ForumUpdater/1.0 (+https://github.com/kongeskog/still)"
+USER_AGENT = "Hvisk-ForumUpdater/1.0 (+https://github.com/atlifylabs/hvisk)"
 HTTP_TIMEOUT = 30
 HEX64_RE = re.compile(r"^[0-9a-f]{64}$")
 AUDIT_START = "<!-- apk-audit-start -->"
@@ -754,7 +754,7 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
         help="Populate version, APK URL, checksum, and notes from a GitHub Release tag (via gh CLI)",
     )
     p.add_argument("--gh-repo", help="Optional owner/repo for --from-gh-release")
-    p.add_argument("--version", help="App version string (e.g. 0.2.8)")
+    p.add_argument("--version", help="App version string (e.g. 0.3.0)")
     p.add_argument("--apk-url", help="Direct download URL to the release APK")
     p.add_argument("--checksum", help="64-char hex SHA-256 checksum (optional if --apk-file is given)")
     p.add_argument("--apk-file", type=Path, help="Local APK path to compute SHA-256 checksum from")
@@ -819,7 +819,7 @@ def main(argv: list[str] | None = None) -> int:
         key_path = finish_user_api_key_flow(args.config_dir, args.finish_user_api_key)
         print(f"Saved User API Key to {key_path}")
         client = ForumClient(args.forum_base, user_api_key=read_secret_file(key_path))
-        test_url = args.apk_url or "https://github.com/kongeskog/still/releases/download/v0.2.8/still-0.2.8.apk"
+        test_url = args.apk_url or "https://github.com/atlifylabs/hvisk/releases/download/v0.3.0/hvisk-0.3.0-android.apk"
         print(json.dumps(check_auth(client, test_apk_url=test_url), indent=2))
         return 0
 
@@ -831,7 +831,7 @@ def main(argv: list[str] | None = None) -> int:
     )
 
     if args.check_auth:
-        test_url = args.apk_url or "https://github.com/kongeskog/still/releases/download/v0.2.8/still-0.2.8.apk"
+        test_url = args.apk_url or "https://github.com/atlifylabs/hvisk/releases/download/v0.3.0/hvisk-0.3.0-android.apk"
         print(json.dumps(check_auth(client, test_apk_url=test_url), indent=2))
         return 0
 

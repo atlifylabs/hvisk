@@ -13,7 +13,7 @@ import com.kongeskog.still.bridge.rust.FfiPlatformPower
 import java.util.concurrent.atomic.AtomicLong
 
 /**
- * Keeps Still working while the phone sleeps: a reference-counted partial wake lock for
+ * Keeps Hvisk working while the phone sleeps: a reference-counted partial wake lock for
  * short bursts of crypto/network work, and a cancellable [AlarmManager]-backed sleeper
  * whose waits finish on time even in Android Doze. Bridged into `still-core` via [FfiPlatformPower].
  */

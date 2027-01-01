@@ -40,7 +40,7 @@ class ConnectionService : Service() {
             val linked = try {
                 client.load()
             } catch (t: Throwable) {
-                Log.e("StillService", "Could not open Still store: ${t.javaClass.simpleName}")
+                Log.e("HviskService", "Could not open Hvisk store: ${t.javaClass.simpleName}")
                 false
             }
             if (!linked) {
@@ -69,7 +69,7 @@ class ConnectionService : Service() {
             try {
                 startForeground(Notifier.CONNECTION_ID, Notifier.ongoingCall(this, call))
             } catch (t: Throwable) {
-                Log.w("StillService", "Could not promote ongoing call notification: ${t.javaClass.simpleName}")
+                Log.w("HviskService", "Could not promote ongoing call notification: ${t.javaClass.simpleName}")
                 getSystemService(NotificationManager::class.java).notify(Notifier.CONNECTION_ID, Notifier.connection(this, SignalClient.get(this).connectionText(conn)))
             }
         } else {
@@ -97,7 +97,7 @@ class ConnectionService : Service() {
             cm.registerDefaultNetworkCallback(cb)
             networkCallback = cb
         } catch (t: Throwable) {
-            Log.w("StillService", "Could not register network callback: ${t.javaClass.simpleName}")
+            Log.w("HviskService", "Could not register network callback: ${t.javaClass.simpleName}")
         }
     }
 
@@ -126,7 +126,7 @@ class ConnectionService : Service() {
             try {
                 context.startForegroundService(Intent(context, ConnectionService::class.java))
             } catch (e: Exception) {
-                Log.w("StillService", "Could not start the connection service: ${e.javaClass.simpleName}")
+                Log.w("HviskService", "Could not start the connection service: ${e.javaClass.simpleName}")
             }
         }
     }
@@ -141,7 +141,7 @@ class BootReceiver : BroadcastReceiver() {
     }
 }
 
-/** Handles Hang Up / Decline actions tapped on Still's call notifications. */
+/** Handles Hang Up / Decline actions tapped on Hvisk's call notifications. */
 class CallActionReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         when (intent.action) {
@@ -191,7 +191,7 @@ internal object Notifier {
     fun connection(context: Context, state: String): Notification =
         Notification.Builder(context, CONNECTION_CHANNEL)
             .setSmallIcon(R.drawable.ic_stat_still)
-            .setContentTitle("Still")
+            .setContentTitle("Hvisk")
             .setContentText(state)
             .setOngoing(true)
             .setContentIntent(open(context, null))

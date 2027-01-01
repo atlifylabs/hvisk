@@ -1,4 +1,4 @@
-//! Platform-agnostic Still engine core.
+//! Platform-agnostic Hvisk engine core.
 //!
 //! Shared across Android (via `still-ffi` / BoltFFI) and future Rust frontends
 //! (desktop GPUI, CLI) without leaking platform or FFI details.

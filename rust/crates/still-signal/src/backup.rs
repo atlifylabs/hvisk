@@ -748,7 +748,7 @@ mod tests {
             .await
             .expect("valid archive must pass official libsignal validator");
 
-        // Must also round-trip through Still's own reader cleanly.
+        // Must also round-trip through Hvisk's own reader cleanly.
         let raw = std::fs::read(&path).unwrap();
         let mut reader = open_verified_backup_reader(&raw, &secrets).unwrap();
         assert!(read_next_backup_frame(&mut reader).unwrap().is_some()); // BackupInfo

@@ -16,7 +16,7 @@ public class QrPage {
         for (int y = 0; y < n; y++) for (int x = 0; x < n; x++)
             if (matrix.get(x, y)) svg.append("<rect x='").append(x).append("' y='").append(y).append("' width='1' height='1'/>");
         svg.append("</svg>");
-        var html = "<!doctype html><meta charset='utf-8'><meta http-equiv='refresh' content='3'><title>Still link code</title>"
+        var html = "<!doctype html><meta charset='utf-8'><meta http-equiv='refresh' content='3'><title>Hvisk link code</title>"
             + "<body style='margin:0;background:#fff;font:18px sans-serif;text-align:center'>"
             + "<div style='width:min(80vh,80vw);margin:2vh auto'>" + svg + "</div>"
             + "<p>In Signal: Settings, Linked devices, Link a new device, then scan.</p></body>";

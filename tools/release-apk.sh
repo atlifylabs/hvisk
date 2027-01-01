@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds and signs a release APK for GitHub Releases (`dist/still-<version>.apk`).
+# Builds and signs a release APK for GitHub Releases (`dist/hvisk-<version>.apk`).
 #
 # Reads signing configuration from gitignored `local.properties`:
 #   still.keystore.password=...   (required)
@@ -65,7 +65,7 @@ VERSION_NAME="$(grep -E '^\s*versionName\s*=' "$ROOT/app/build.gradle.kts" | hea
 VERSION_CODE="$(grep -E '^\s*versionCode\s*=' "$ROOT/app/build.gradle.kts" | head -1 | sed -E 's/[^0-9]*([0-9]+).*/\1/')"
 [ -n "$VERSION_NAME" ] || { echo "Could not read versionName from app/build.gradle.kts" >&2; exit 1; }
 
-echo "==> Building Still ${VERSION_NAME} (versionCode=${VERSION_CODE})"
+echo "==> Building Hvisk ${VERSION_NAME} (versionCode=${VERSION_CODE})"
 if [ "$SKIP_RUST" -eq 0 ]; then
   : "${ANDROID_NDK_HOME:?Set ANDROID_NDK_HOME for Rust Android cross-compilation}"
   (cd "$ROOT/rust/crates/still-ffi" && boltffi pack android --release)
@@ -75,7 +75,7 @@ fi
 
 UNSIGNED_OR_DEFAULT="$ROOT/app/build/outputs/apk/release/app-release.apk"
 mkdir -p "$ROOT/dist"
-OUT="$ROOT/dist/still-${VERSION_NAME}.apk"
+OUT="$ROOT/dist/hvisk-${VERSION_NAME}.apk"
 
 if [ -n "$LINEAGE" ]; then
   [ -f "$LINEAGE" ] || { echo "Lineage file not found: $LINEAGE" >&2; exit 1; }

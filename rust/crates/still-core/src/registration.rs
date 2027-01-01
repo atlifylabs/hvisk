@@ -283,7 +283,7 @@ pub fn commit_primary_promotion(
 
 // --- New-number / Moved-number Sign-up (port of SignUp.kt from `registration` branch) ---
 
-/// State machine output for registering a phone number directly on Still.
+/// State machine output for registering a phone number directly on Hvisk.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum SignUpStep {
     Captcha,
@@ -811,7 +811,7 @@ fn locked_for(remaining: Option<Duration>) -> String {
                 if days == 1 { "day" } else { "days" }
             )
         }
-        None => "Register it in the Signal app, then link Still.".to_owned(),
+        None => "Register it in the Signal app, then link Hvisk.".to_owned(),
     }
 }
 

@@ -1,9 +1,9 @@
 //! Primary-device Link-and-Sync message history exporter.
 //!
-//! Serializes Still's local encrypted database into Signal's standard Link-and-Sync
+//! Serializes Hvisk's local encrypted database into Signal's standard Link-and-Sync
 //! `Backup.proto` archive format (`BackupInfo` + `Frame`s -> `PaddedGzip` -> AES-256-CBC ->
 //! trailing HMAC-SHA256), optionally re-uploading locally vaulted media to Signal's transit CDN
-//! so newly linked devices (Signal Desktop, Signal iOS, or another Still install) receive full
+//! so newly linked devices (Signal Desktop, Signal iOS, or another Hvisk install) receive full
 //! message history AND attachments, then validates the finished archive using Signal's official
 //! `libsignal-message-backup` validator (`Purpose::DeviceTransfer`) before uploading.
 
@@ -234,7 +234,7 @@ where
     Ok(uploaded_count)
 }
 
-/// Streams Still's encrypted database into a temporary encrypted Link-and-Sync archive file in
+/// Streams Hvisk's encrypted database into a temporary encrypted Link-and-Sync archive file in
 /// `work_dir` and validates it with Signal's official `libsignal-message-backup` validator
 /// (`Purpose::DeviceTransfer`).
 pub async fn export_and_validate_archive<F, C>(

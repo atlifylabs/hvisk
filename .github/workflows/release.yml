@@ -110,7 +110,7 @@ jobs:
           fi
           VER="${TAG#v}"
           TARGET_APK="dist/hvisk-${VER}-android.apk"
-          cp "dist/still-${VERSION_NAME}.apk" "$TARGET_APK"
+          cp "dist/hvisk-${VERSION_NAME}.apk" "$TARGET_APK"
           (cd dist && sha256sum "hvisk-${VER}-android.apk" > SHA256SUMS.txt)
           echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
           echo "ver=${VER}" >> "$GITHUB_OUTPUT"

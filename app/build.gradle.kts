@@ -55,7 +55,7 @@ android {
             signingConfig = signingConfigs.findByName("local") ?: signingConfigs.getByName("debug")
         }
         create("preview") {
-            // R8-minified side-by-side build (`com.kongeskog.still.rust`, "Still (Rust)") for
+            // R8-minified side-by-side build (`com.kongeskog.still.rust`, "Hvisk (Rust)") for
             // full-speed testing on the Kompakt without touching the production `com.kongeskog.still` install.
             initWith(getByName("release"))
             applicationIdSuffix = ".rust"

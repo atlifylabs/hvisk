@@ -136,7 +136,7 @@ def sample_review(*, author_is_developer: bool = True) -> dict[str, Any]:
         "apk_version": "0.2.7",
         "apk_link": "https://github.com/kongeskog/still/releases/download/v0.2.7/still-0.2.7.apk",
         "apk_checksum": SHA_OLD,
-        "app_description": "Still description",
+        "app_description": "Hvisk description",
         "known_issues": "- Early software",
         "screenshot_urls": ["https://forum.mudita.com/uploads/1.png"],
         "icon_url": "https://raw.githubusercontent.com/kongeskog/still/main/docs/icon.png",
@@ -157,7 +157,7 @@ class UpdateForumReleaseTest(unittest.TestCase):
         r = dev_payload["review"]
         self.assertEqual(r["apk_version"], "0.2.8")
         self.assertEqual(r["apk_checksum"], SHA_NEW)
-        self.assertEqual(r["app_description"], "Still description")
+        self.assertEqual(r["app_description"], "Hvisk description")
         self.assertEqual(r["known_issues"], "- Early software")
         self.assertEqual(r["screenshot_urls"], ["https://forum.mudita.com/uploads/1.png"])
         self.assertTrue(r["mmd_dedicated"])

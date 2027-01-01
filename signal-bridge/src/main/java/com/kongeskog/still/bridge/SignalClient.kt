@@ -124,13 +124,13 @@ data class AccountInfo(val number: String?, val deviceId: Int)
 data class LinkedDevice(val id: Int, val name: String, val lastSeen: Long)
 
 /**
- * The only door into the Signal layer for the rest of the app. Backed entirely by Still's
+ * The only door into the Signal layer for the rest of the app. Backed entirely by Hvisk's
  * Rust core (`libstill_ffi.so` over BoltFFI) with post-quantum-safe encrypted SQLite,
  * encrypted local attachment storage, and `ZeroAlloc` heap scrubbing.
  */
 class SignalClient private constructor(private val context: Context) {
     private val errorHandler = CoroutineExceptionHandler { _, t ->
-        Log.w("StillClient", "Async operation failed: ${t.javaClass.simpleName}")
+        Log.w("HviskClient", "Async operation failed: ${t.javaClass.simpleName}")
     }
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default + errorHandler)
     private val power = Power(context)
@@ -179,7 +179,7 @@ class SignalClient private constructor(private val context: Context) {
     @Volatile private var coreInstance: StillCore? = null
 
     /**
-     * The conversation on screen, or [LIST_VISIBLE] for the list, or null when Still is not
+     * The conversation on screen, or [LIST_VISIBLE] for the list, or null when Hvisk is not
      * visible. A message for what the user is already looking at raises no notification.
      */
     @Volatile var visibleThread: Long? = null
@@ -197,7 +197,7 @@ class SignalClient private constructor(private val context: Context) {
             onTyping(notification.threadId, false)
             val visible = visibleThread
             if (visible == notification.threadId || visible == LIST_VISIBLE) {
-                Log.i("StillNotify", "New message shown on screen; no notification")
+                Log.i("HviskNotify", "New message shown on screen; no notification")
                 return
             }
             when (Preview.entries[notification.previewMode.coerceIn(0, Preview.entries.lastIndex)]) {
@@ -210,7 +210,7 @@ class SignalClient private constructor(private val context: Context) {
                     notification.isGroup, context.getString(R.string.new_message), notification.timeMs,
                 )
                 Preview.Nothing -> Notifier.message(
-                    context, notification.threadId, "Still", "Still",
+                    context, notification.threadId, "Hvisk", "Hvisk",
                     false, context.getString(R.string.new_message), notification.timeMs,
                 )
             }
@@ -251,7 +251,7 @@ class SignalClient private constructor(private val context: Context) {
                 FfiLinkState.Connecting -> LinkState.Connecting
                 is FfiLinkState.ShowCode -> {
                     // Preserved for `tools/show-link-code.sh` (ephemeral public-key QR URL, no PII).
-                    Log.i("StillLink", "Link code: ${state.url}")
+                    Log.i("HviskLink", "Link code: ${state.url}")
                     LinkState.ShowCode(state.url)
                 }
                 FfiLinkState.Registering -> LinkState.Registering
@@ -263,10 +263,10 @@ class SignalClient private constructor(private val context: Context) {
                     try {
                         _history.value = null
                         load(forceReloadCalls = true)
-                        _account.value?.let { Log.i("StillLink", "Linked as device ${it.deviceId}") }
+                        _account.value?.let { Log.i("HviskLink", "Linked as device ${it.deviceId}") }
                         _linkState.value = mapped
                     } catch (e: Exception) {
-                        Log.w("StillLink", "Post-link load failed: ${e.javaClass.simpleName}")
+                        Log.w("HviskLink", "Post-link load failed: ${e.javaClass.simpleName}")
                         _linkState.value = LinkState.Failed("Linked, but could not open account")
                     }
                 }
@@ -375,7 +375,7 @@ class SignalClient private constructor(private val context: Context) {
         "Connecting…" -> context.getString(R.string.connecting)
         "Not connected" -> context.getString(R.string.not_connected)
         "Signed out by Signal. Link again." -> context.getString(R.string.signed_out)
-        "Signal no longer accepts this version. Still needs updating." ->
+        "Signal no longer accepts this version. Hvisk needs updating." ->
             context.getString(R.string.signal_version_unsupported)
         else -> state
     }
@@ -458,14 +458,14 @@ class SignalClient private constructor(private val context: Context) {
     }
 
     /**
-     * Makes Still the account's main device; the Signal app is signed out by the server.
+     * Makes Hvisk the account's main device; the Signal app is signed out by the server.
      * Returns null on success, after which the process must be restarted, or a reason.
      */
     suspend fun becomeMainDevice(): String? = withContext(Dispatchers.IO) {
         try {
             core().becomeMainDevice()
         } catch (e: Exception) {
-            Log.w("StillRegister", "Registration failed: ${e.javaClass.simpleName}")
+            Log.w("HviskRegister", "Registration failed: ${e.javaClass.simpleName}")
             "Something went wrong. Nothing was changed."
         }
     }
@@ -499,7 +499,7 @@ class SignalClient private constructor(private val context: Context) {
                 is FfiLinkDeviceOutcome.Failed -> LinkDeviceResult.Failed(outcome.reason)
             }
         } catch (e: Exception) {
-            Log.w("StillLink", "Linking another device failed: ${e.javaClass.simpleName}")
+            Log.w("HviskLink", "Linking another device failed: ${e.javaClass.simpleName}")
             LinkDeviceResult.Failed("")
         } finally {
             _linkTransferStatus.value = null
@@ -558,14 +558,14 @@ class SignalClient private constructor(private val context: Context) {
     fun callLinks(): Flow<List<CallLinkSummary>> =
         dbVersion.map { core().listCallLinks().mapNotNull { it.toKotlin() } }
             .distinctUntilChanged()
-            .catch { Log.w("StillClient", "Call links query failed: ${it.javaClass.simpleName}") }
+            .catch { Log.w("HviskClient", "Call links query failed: ${it.javaClass.simpleName}") }
             .flowOn(Dispatchers.IO)
 
     /** One call link by its Base64 room ID. */
     fun callLink(roomId: String): Flow<CallLinkSummary?> =
         dbVersion.map { core().getCallLink(roomId)?.toKotlin() }
             .distinctUntilChanged()
-            .catch { Log.w("StillClient", "Call link query failed: ${it.javaClass.simpleName}") }
+            .catch { Log.w("HviskClient", "Call link query failed: ${it.javaClass.simpleName}") }
             .flowOn(Dispatchers.IO)
 
     fun refreshCallLinksFromStorage() {
@@ -636,14 +636,14 @@ class SignalClient private constructor(private val context: Context) {
     fun threads(archived: Boolean = false): Flow<List<ThreadSummary>> =
         dbVersion.map { core().threads(archived).map { it.toKotlin() } }
             .distinctUntilChanged()
-            .catch { Log.w("StillClient", "Threads query failed: ${it.javaClass.simpleName}") }
+            .catch { Log.w("HviskClient", "Threads query failed: ${it.javaClass.simpleName}") }
             .flowOn(Dispatchers.IO)
 
     /** How many conversations are archived. */
     fun archivedCount(): Flow<Int> =
         dbVersion.map { core().archivedCount() }
             .distinctUntilChanged()
-            .catch { Log.w("StillClient", "Archived count failed: ${it.javaClass.simpleName}") }
+            .catch { Log.w("HviskClient", "Archived count failed: ${it.javaClass.simpleName}") }
             .flowOn(Dispatchers.IO)
 
     fun setArchived(threadId: Long, archived: Boolean) {
@@ -659,14 +659,14 @@ class SignalClient private constructor(private val context: Context) {
     fun thread(id: Long): Flow<ThreadSummary?> =
         dbVersion.map { core().thread(id)?.toKotlin() }
             .distinctUntilChanged()
-            .catch { Log.w("StillClient", "Thread query failed: ${it.javaClass.simpleName}") }
+            .catch { Log.w("HviskClient", "Thread query failed: ${it.javaClass.simpleName}") }
             .flowOn(Dispatchers.IO)
 
-    /** Everyone Still has a name for, by name. */
+    /** Everyone Hvisk has a name for, by name. */
     fun contacts(): Flow<List<Contact>> =
         dbVersion.map { core().contacts().map { Contact(it.id, it.name, it.number) } }
             .distinctUntilChanged()
-            .catch { Log.w("StillClient", "Contacts query failed: ${it.javaClass.simpleName}") }
+            .catch { Log.w("HviskClient", "Contacts query failed: ${it.javaClass.simpleName}") }
             .flowOn(Dispatchers.IO)
 
     /** The conversation with a contact, created empty if there is none. */
@@ -688,14 +688,14 @@ class SignalClient private constructor(private val context: Context) {
     fun messages(threadId: Long, limit: Int = 60): Flow<List<ChatMessage>> =
         dbVersion.map { core().messages(threadId, limit).map { it.toKotlin() } }
             .distinctUntilChanged()
-            .catch { Log.w("StillClient", "Messages query failed: ${it.javaClass.simpleName}") }
+            .catch { Log.w("HviskClient", "Messages query failed: ${it.javaClass.simpleName}") }
             .flowOn(Dispatchers.IO)
 
     /** One message by id, regardless of scroll window depth. */
     fun message(id: Long): Flow<ChatMessage?> =
         dbVersion.map { core().message(id)?.toKotlin() }
             .distinctUntilChanged()
-            .catch { Log.w("StillClient", "Message query failed: ${it.javaClass.simpleName}") }
+            .catch { Log.w("HviskClient", "Message query failed: ${it.javaClass.simpleName}") }
             .flowOn(Dispatchers.IO)
 
     // --- Attachments ---
@@ -704,7 +704,7 @@ class SignalClient private constructor(private val context: Context) {
     fun readAttachmentBytes(path: String): ByteArray? = try {
         core().readAttachmentBytes(path)
     } catch (e: Exception) {
-        Log.w("StillMedia", "Could not read attachment: ${e.javaClass.simpleName}")
+        Log.w("HviskMedia", "Could not read attachment: ${e.javaClass.simpleName}")
         null
     }
 
@@ -721,7 +721,7 @@ class SignalClient private constructor(private val context: Context) {
             dest
         } catch (e: Exception) {
             dest.delete()
-            Log.w("StillMedia", "Could not open attachment: ${e.javaClass.simpleName}")
+            Log.w("HviskMedia", "Could not open attachment: ${e.javaClass.simpleName}")
             null
         }
     }
@@ -732,7 +732,7 @@ class SignalClient private constructor(private val context: Context) {
     }
 
     /**
-     * Encrypts [path] into Still's attachment vault, deletes the plaintext source file, and
+     * Encrypts [path] into Hvisk's attachment vault, deletes the plaintext source file, and
      * queues the attachment for delivery.
      */
     suspend fun sendFile(threadId: Long, path: String, contentType: String, name: String?, voiceNote: Boolean) = withContext(Dispatchers.IO) {
@@ -845,7 +845,7 @@ class SignalClient private constructor(private val context: Context) {
     // --- Secondary Device Linking ---
 
     private fun defaultDeviceName() =
-        if (context.packageName != "com.kongeskog.still") "Still (Rust)" else "Still"
+        context.applicationInfo.loadLabel(context.packageManager).toString()
 
     fun startLinking(deviceName: String = defaultDeviceName()) {
         scope.launch(Dispatchers.IO) {

@@ -1,4 +1,4 @@
-//! Unified, OS-agnostic Still engine facade.
+//! Unified, OS-agnostic Hvisk engine facade.
 //!
 //! Owns the encrypted [`StillStore`], pinned [`SignalTransport`], Tokio runtime, background
 //! receive/send/prekey/expiry/history tasks, and provides the complete query and command API
@@ -265,7 +265,7 @@ struct RunningSession {
     bridge_slot: Arc<StdMutex<Option<Weak<RunningSession>>>>,
 }
 
-/// Unified Still client engine.
+/// Unified Hvisk client engine.
 pub struct StillEngine {
     store: StillStore,
     transport: Arc<SignalTransport>,
@@ -1661,7 +1661,7 @@ impl StillEngine {
         self.link_other_cancel.store(true, Ordering::SeqCst);
     }
 
-    /// Links another device (such as Signal Desktop or another Still install) from this primary
+    /// Links another device (such as Signal Desktop or another Hvisk install) from this primary
     /// device using a scanned QR URI, optionally exporting and uploading message history.
     pub fn link_other_device(
         &self,

@@ -18,7 +18,7 @@ events) are injected through traits in [`src/platform.rs`](src/platform.rs).
 | [`src/directory.rs`](src/directory.rs) | Single-flight profile/group/Storage Service refresh, group creation & mutations, and member resolution. |
 | [`src/linking.rs`](src/linking.rs) | Secondary device QR linking state machine and atomic account commit. |
 | [`src/history.rs`](src/history.rs) | History transfer download, decryption, and import after linking; survives transient WebSocket reconnects without discarding the ephemeral transfer key. |
-| [`src/registration.rs`](src/registration.rs) | Promoting a linked Still device to device 1 (`become_main_device`) without SMS re-registration or safety-number changes. |
+| [`src/registration.rs`](src/registration.rs) | Promoting a linked Hvisk device to device 1 (`become_main_device`) without SMS re-registration or safety-number changes. |
 | [`src/calls.rs`](src/calls.rs) | Bridge between RingRTC callbacks and Signal's encrypted `CallMessage` envelopes + TURN server credentials. |
 | [`src/labels.rs`](src/labels.rs) | Text the core writes into conversations (placeholders, event lines, list previews); English by default, replaced by Android's `label_*` strings. |
 | [`src/platform.rs`](src/platform.rs) | `PlatformPower` (`is_interactive`, `hold_wakelock`, `release_wakelock`, `sleep_awake`, `cancel_sleep`), RAII `WakeLockGuard`, `EventSink`, and `LinkState`. |
@@ -28,7 +28,7 @@ events) are injected through traits in [`src/platform.rs`](src/platform.rs).
 - **Session lock:** All ratchet / PQXDH / Sender Key encrypt and decrypt calls hold
   `StillStore::session_lock()` so concurrent sends and receives never corrupt session
   state.
-- **Storage Service:** Still reads Signal's Storage Service to import contacts, groups, pins,
+- **Storage Service:** Hvisk reads Signal's Storage Service to import contacts, groups, pins,
   mutes, blocks, archive flags, unread marks, and call links: when another device announces a
   change (`FetchLatest`), and every 6 hours otherwise. It writes **only pins, archive/unread/
   blocked/muted flags, and call link records (create/update and deletion tombstones)** changed

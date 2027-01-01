@@ -86,7 +86,7 @@ import kotlinx.coroutines.delay
 
 data class ThreadItem(val id: Long, val title: String, val snippet: String, val time: String, val unread: Int, val pinned: Boolean = false)
 
-/** Top-level destinations in Still's bottom navigation bar, mirroring Signal's Messages / Calls split. */
+/** Top-level destinations in Hvisk's bottom navigation bar, mirroring Signal's Messages / Calls split. */
 enum class HomeTab { Messages, Calls }
 
 /** Persistent Mudita MMD bottom navigation bar switching between Messages and Calls. */

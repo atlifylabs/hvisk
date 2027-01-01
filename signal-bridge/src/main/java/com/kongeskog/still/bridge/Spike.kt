@@ -8,7 +8,7 @@ import java.io.File
 data class SpikeStep(val name: String, val ok: Boolean, val detail: String)
 
 /**
- * On-device verification that Still's Rust core (`libstill_ffi.so`), post-quantum-safe
+ * On-device verification that Hvisk's Rust core (`libstill_ffi.so`), post-quantum-safe
  * encrypted SQLite + attachment vault, `ZeroAlloc` scrubbing allocator, ML-KEM-1024,
  * and `libsignal-net` BoringSSL TLS 1.3 all run cleanly in a minified release build.
  */

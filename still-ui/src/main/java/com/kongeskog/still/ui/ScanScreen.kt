@@ -10,7 +10,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.mudita.mmd.components.text.TextMMD
 
-/** The camera, reading one code, in Still's own black and white. */
+/** The camera, reading one code, in Hvisk's own black and white. */
 @Composable
 fun ScanQrScreen(onBack: () -> Unit, onRead: (String) -> Unit, onUnavailable: () -> Unit) {
     Screen(stringResource(R.string.scan_link_code), onBack) {

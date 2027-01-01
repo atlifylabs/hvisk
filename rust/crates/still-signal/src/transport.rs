@@ -177,7 +177,7 @@ impl SignalTransport {
                         aci,
                         device_id,
                         password: (*password).clone(),
-                        // Stories are out of scope for Still.
+                        // Stories are out of scope for Hvisk.
                         receive_stories: false.into(),
                         languages: LanguageList::default(),
                     }

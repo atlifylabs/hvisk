@@ -1,4 +1,4 @@
-//! BoltFFI boundary for Still's Rust core.
+//! BoltFFI boundary for Hvisk's Rust core.
 //!
 //! Installs `1Password/zeroizing-alloc` as the global Rust allocator so every heap allocation
 //! inside this shared library is scrubbed to zeros immediately upon deallocation.

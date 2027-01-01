@@ -45,11 +45,11 @@ pub mod keys {
     pub const PNI_LAST_RESORT_KYBER_PREKEY_ID: &str = "pni.last_resort_kyber_prekey_id";
     pub const HISTORY_EPHEMERAL_KEY: &str = "history.ephemeral_key";
     pub const STORAGE_VERSION: &str = "storage.version";
-    /// Incremented when Still starts reading new Storage Service record/field types so existing
+    /// Incremented when Hvisk starts reading new Storage Service record/field types so existing
     /// installs perform one full re-read even if `storage.version` matches the remote manifest.
     pub const STORAGE_READ_FORMAT: &str = "storage.read_format";
     pub const CONTACTS_REQUESTED_AT: &str = "contacts.requested_at";
-    /// Set once groups stored by Still 0.2.0-0.2.3 (without title and timer) were queued again.
+    /// Set once groups stored by Hvisk 0.2.0-0.2.3 (without title and timer) were queued again.
     pub const GROUPS_REQUEUED: &str = "groups.requeued_for_attributes";
     pub const PENDING_NAME: &str = "profile.pending_name";
     pub const SETTING_READ_RECEIPTS: &str = "setting.read_receipts";

@@ -12,7 +12,7 @@
     <string name="app_incoming_call">Eingehender Anruf…</string>
     <string name="app_load_earlier">Ältere laden</string>
     <string name="app_main_device">Hauptgerät</string>
-    <string name="app_make_still_the_main_device">Still als Hauptgerät festlegen</string>
+    <string name="app_make_still_the_main_device">Hvisk als Hauptgerät festlegen</string>
     <string name="app_message">Nachricht</string>
     <string name="app_not_sent">Nicht gesendet</string>
     <string name="app_not_sent_tap_to_retry">Nicht gesendet. Tippen zum Wiederholen</string>
@@ -22,7 +22,7 @@
     <string name="app_scan_the_signal_desktop_link_code">Signal-Desktop-Link-Code scannen</string>
     <string name="app_sending">Wird gesendet</string>
     <string name="app_sent">Gesendet</string>
-    <string name="app_signal_on_this_phone_will_be_signed_">Signal auf diesem Telefon wird abgemeldet. Still tritt an seine Stelle.</string>
+    <string name="app_signal_on_this_phone_will_be_signed_">Signal auf diesem Telefon wird abgemeldet. Hvisk tritt an seine Stelle.</string>
     <string name="app_today">Heute</string>
     <string name="app_typing">schreibt…</string>
     <string name="app_unknown">Unbekannt</string>
@@ -53,11 +53,11 @@
     <string name="app_call_name">Anrufname</string>
     <string name="app_downloading">Wird heruntergeladen…</string>
     <string name="app_saving">Wird gespeichert…</string>
-    <string name="app_photo_saved">In Pictures/Still gespeichert</string>
-    <string name="app_photos_saved">%1$d in Pictures/Still gespeichert</string>
+    <string name="app_photo_saved">In Pictures/Hvisk gespeichert</string>
+    <string name="app_photos_saved">%1$d in Pictures/Hvisk gespeichert</string>
     <string name="app_photo_save_failed">Foto konnte nicht gespeichert werden</string>
-    <string name="app_file_saved">In Download/Still gespeichert</string>
-    <string name="app_files_saved">%1$d in Download/Still gespeichert</string>
+    <string name="app_file_saved">In Download/Hvisk gespeichert</string>
+    <string name="app_files_saved">%1$d in Download/Hvisk gespeichert</string>
     <string name="app_file_save_failed">Datei konnte nicht gespeichert werden</string>
     <string name="app_voice_save_failed">Sprachnachricht konnte nicht gespeichert werden</string>
 </resources>

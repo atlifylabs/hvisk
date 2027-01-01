@@ -1,4 +1,4 @@
-//! Decrypted Signal content processor -> Still encrypted SQLite database.
+//! Decrypted Signal content processor -> Hvisk encrypted SQLite database.
 //!
 //! Full Rust port of Kotlin `EnvelopeProcessor.kt`:
 //! - Incoming `DataMessage`, `EditMessage`, `CallMessage` (offer event), `SyncMessage` (sent + read),

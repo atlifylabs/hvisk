@@ -338,7 +338,7 @@ data class RingtoneOption(val title: String, val uri: String)
 
 data class SettingsUi(
     val number: String, val device: String, val connection: String, val version: String,
-    /** True once Still is the account's main device rather than a linked one. */
+    /** True once Hvisk is the account's main device rather than a linked one. */
     val isMain: Boolean = false,
     /** True when Signal has revoked this device's credentials and it must link again. */
     val signedOut: Boolean = false,

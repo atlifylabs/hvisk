@@ -86,7 +86,7 @@ fun importUri(context: Context, uri: Uri): Imported? {
         null
     }
     if (stream == null) {
-        Log.w("Still", "Could not open attachment stream (scheme=$scheme)")
+        Log.w("Hvisk", "Could not open attachment stream (scheme=$scheme)")
         return null
     }
     return copyToOutbox(context, stream, type, name, extension)
@@ -94,7 +94,7 @@ fun importUri(context: Context, uri: Uri): Imported? {
 
 private fun importLocalPath(context: Context, rawPath: String): Imported? {
     val canonical = runCatching { File(rawPath).canonicalFile }.getOrNull() ?: return null
-    // Never import from Still's own private app directory via an external file path.
+    // Never import from Hvisk's own private app directory via an external file path.
     val appData = runCatching { context.dataDir.canonicalFile }.getOrNull()
     if (appData != null && (canonical == appData || canonical.path.startsWith(appData.path + File.separator))) {
         return null
@@ -109,7 +109,7 @@ private fun importLocalPath(context: Context, rawPath: String): Imported? {
     } catch (_: Exception) {
         openMediaStoreByPath(context, rawPath) ?: openMediaStoreByPath(context, canonical.path)
     } ?: run {
-        Log.w("Still", "Could not open local photo path")
+        Log.w("Hvisk", "Could not open local photo path")
         return null
     }
     return copyToOutbox(context, stream, type, name, extension)
@@ -295,7 +295,7 @@ fun probeAudioDurationMs(path: String, readBytes: (String) -> ByteArray?): Int? 
 }
 
 /**
- * Saves an image attachment into shared storage (`Pictures/Still`) via `MediaStore`, decrypting
+ * Saves an image attachment into shared storage (`Pictures/Hvisk`) via `MediaStore`, decrypting
  * `.stla` attachments in memory and zeroing the plaintext buffer immediately afterwards.
  */
 fun saveImageToGallery(
@@ -341,7 +341,7 @@ private fun writeImageToMediaStore(
     val values = ContentValues().apply {
         put(MediaStore.Images.Media.DISPLAY_NAME, displayName)
         put(MediaStore.Images.Media.MIME_TYPE, mimeType)
-        put(MediaStore.Images.Media.RELATIVE_PATH, "${Environment.DIRECTORY_PICTURES}/Still")
+        put(MediaStore.Images.Media.RELATIVE_PATH, "${Environment.DIRECTORY_PICTURES}/Hvisk")
         put(MediaStore.Images.Media.IS_PENDING, 1)
     }
     val uri = runCatching {
@@ -361,7 +361,7 @@ private fun writeImageToMediaStore(
         resolver.update(uri, ready, null, null)
         true
     } catch (e: Exception) {
-        Log.w("StillMedia", "Could not save photo: ${e.javaClass.simpleName}")
+        Log.w("HviskMedia", "Could not save photo: ${e.javaClass.simpleName}")
         runCatching { resolver.delete(uri, null, null) }
         false
     }
@@ -442,13 +442,13 @@ internal fun buildImageDisplayName(
     } else {
         ""
     }
-    val base = stem.ifEmpty { "Still_${SimpleDateFormat("yyyyMMdd_HHmmss", Locale.US).format(now)}" }
+    val base = stem.ifEmpty { "Hvisk_${SimpleDateFormat("yyyyMMdd_HHmmss", Locale.US).format(now)}" }
     val suffix = if (indexSuffix != null) "_$indexSuffix" else ""
     return "$base$suffix.$ext"
 }
 
 /**
- * Saves a voice note or file attachment into shared storage (`Download/Still`) via `MediaStore`,
+ * Saves a voice note or file attachment into shared storage (`Download/Hvisk`) via `MediaStore`,
  * decrypting `.stla` attachments in memory and zeroing the plaintext buffer immediately afterwards.
  */
 fun saveAttachmentToDownloads(
@@ -495,7 +495,7 @@ private fun writeFileToDownloads(
     val values = ContentValues().apply {
         put(MediaStore.Downloads.DISPLAY_NAME, displayName)
         put(MediaStore.Downloads.MIME_TYPE, mimeType)
-        put(MediaStore.Downloads.RELATIVE_PATH, "${Environment.DIRECTORY_DOWNLOADS}/Still")
+        put(MediaStore.Downloads.RELATIVE_PATH, "${Environment.DIRECTORY_DOWNLOADS}/Hvisk")
         put(MediaStore.Downloads.IS_PENDING, 1)
     }
     val uri = runCatching {
@@ -515,7 +515,7 @@ private fun writeFileToDownloads(
         resolver.update(uri, ready, null, null)
         true
     } catch (e: Exception) {
-        Log.w("StillMedia", "Could not save attachment: ${e.javaClass.simpleName}")
+        Log.w("HviskMedia", "Could not save attachment: ${e.javaClass.simpleName}")
         runCatching { resolver.delete(uri, null, null) }
         false
     }
@@ -601,7 +601,7 @@ internal fun buildDownloadDisplayName(
     } else {
         ""
     }
-    val prefix = if (voiceNote) "Still_Voice_" else "Still_File_"
+    val prefix = if (voiceNote) "Hvisk_Voice_" else "Hvisk_File_"
     val base = stem.ifEmpty { "$prefix${SimpleDateFormat("yyyyMMdd_HHmmss", Locale.US).format(now)}" }
     val suffix = if (indexSuffix != null) "_$indexSuffix" else ""
     return "$base$suffix.$ext"
@@ -651,7 +651,7 @@ class VoicePlayer(private val context: Context) {
                 startTicker(scope, id, existing, initialPosMs = savedPos)
                 return
             } catch (e: Exception) {
-                Log.w("StillMedia", "Could not resume voice note: ${e.javaClass.simpleName}")
+                Log.w("HviskMedia", "Could not resume voice note: ${e.javaClass.simpleName}")
                 releasePlayerOnly()
             }
         }
@@ -744,7 +744,7 @@ class VoicePlayer(private val context: Context) {
                 applySpeedAndStart(mp, state.value.speed)
                 startTicker(scope, id, mp, initialPosMs = startPos)
             } catch (e: Exception) {
-                Log.w("StillMedia", "Could not play voice note: ${e.javaClass.simpleName}")
+                Log.w("HviskMedia", "Could not play voice note: ${e.javaClass.simpleName}")
                 if (!dataSourceAttached) bytes?.fill(0)
                 if (player === mp) {
                     revertFailedStart(id)
@@ -776,7 +776,7 @@ class VoicePlayer(private val context: Context) {
                 mp.playbackParams = mp.playbackParams.setSpeed(next)
                 appliedSpeed = next
             } catch (e: Exception) {
-                Log.w("StillMedia", "Could not set playback speed: ${e.javaClass.simpleName}")
+                Log.w("HviskMedia", "Could not set playback speed: ${e.javaClass.simpleName}")
             }
         }
     }
@@ -862,7 +862,7 @@ class VoicePlayer(private val context: Context) {
                 mp.playbackParams = mp.playbackParams.setSpeed(speed)
                 appliedSpeed = speed
             } catch (e: Exception) {
-                Log.w("StillMedia", "Could not apply playback speed: ${e.javaClass.simpleName}")
+                Log.w("HviskMedia", "Could not apply playback speed: ${e.javaClass.simpleName}")
             }
         }
         if (!mp.isPlaying) mp.start()

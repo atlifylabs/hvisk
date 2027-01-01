@@ -1,4 +1,4 @@
-//! Post-quantum-safe encrypted local persistence for Still.
+//! Post-quantum-safe encrypted local persistence for Hvisk.
 //!
 //! - **Database encryption:** SQLite3MultipleCiphers (`still-sqlite3mc`, pure C, zero OpenSSL)
 //!   configured in SQLCipher v4 mode (AES-256-CBC + HMAC-SHA512 + PBKDF2-HMAC-SHA512) with a
@@ -69,7 +69,7 @@ pub enum StoreError {
 
 pub type Result<T> = std::result::Result<T, StoreError>;
 
-/// Thread-safe handle to Still's encrypted SQLite database and attachment vault.
+/// Thread-safe handle to Hvisk's encrypted SQLite database and attachment vault.
 #[derive(Clone)]
 pub struct StillStore {
     conn: Arc<Mutex<Connection>>,
@@ -84,7 +84,7 @@ pub type EncryptedStore = StillStore;
 
 impl StillStore {
     /// Opens or creates an encrypted SQLite database at `path` using a raw 256-bit key,
-    /// and initializes or validates Still's 17-table v12 schema.
+    /// and initializes or validates Hvisk's 17-table v12 schema.
     pub fn open(path: impl AsRef<Path>, raw_key: &[u8]) -> Result<Self> {
         if raw_key.len() != DB_KEY_LEN {
             return Err(StoreError::InvalidKeyLength(raw_key.len()));
