@@ -124,10 +124,14 @@ def bump_app_version() -> tuple[str, int]:
         gradle_text,
         count=1,
     )
+    env_text, count = re.subn(
+        r'(pub const USER_AGENT: &str = "Still/)\d+\.\d+\.\d+(";)',
+        rf"\g<1>{new_name}\g<2>",
+        ENV_RS.read_text(encoding="utf-8"),
+    )
+    if count != 1:
+        raise RuntimeError("Could not identify a single Still user-agent version")
     APP_GRADLE.write_text(gradle_text, encoding="utf-8")
-
-    env_text = ENV_RS.read_text(encoding="utf-8")
-    env_text = env_text.replace(f"Still/{old_name}", f"Still/{new_name}")
     ENV_RS.write_text(env_text, encoding="utf-8")
 
     print(f"Bumped app version: {old_name} (code {old_code}) -> {new_name} (code {new_code})")

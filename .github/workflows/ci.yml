@@ -10,6 +10,9 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  privacy:
+    uses: atlifylabs/.github/.github/workflows/privacy-scan.yml@v1
+
   rust:
     name: Rust (fmt, clippy, test)
     runs-on: ubuntu-latest
@@ -109,5 +112,5 @@ jobs:
       - name: Install Android SDK & NDK
         run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;27.1.12297006" "build-tools;34.0.0" "platforms;android-35" > /dev/null
 
-      - name: Build debug APK
-        run: gradle :app:assembleDebug --console=plain
+      - name: Test the Signal bridge and build the debug APK
+        run: gradle :still-ui:testReleaseUnitTest :signal-bridge:testReleaseUnitTest :app:assembleDebug --console=plain

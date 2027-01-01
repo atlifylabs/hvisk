@@ -18,7 +18,7 @@
 
 ## Quickstart
 
-Requires Rust (`aarch64-linux-android`, plus `x86_64-linux-android` for emulators), `boltffi`, JDK 17+, Android SDK (platform 35, build-tools `34.0.0`, NDK 27.1), and Gradle 8.10.
+Requires Rust (`aarch64-linux-android`, plus `x86_64-linux-android` for emulators), `boltffi_cli` 0.32.1, JDK 17+, Android SDK (platform 35, build-tools `34.0.0`, NDK 27.1), and Gradle 8.10.
 
 ```bash
 # 1. Build native Rust libraries and generate Kotlin FFI bindings
@@ -30,11 +30,17 @@ gradle testReleaseUnitTest
 # 3. Assemble APK (or run ./tools/release-apk.sh for signed releases)
 gradle assembleRelease
 
-# 4. Upgrade in place (never uninstall on a live device)
-adb install -r app/build/outputs/apk/release/app-release.apk
+# 4. Only upgrade with a compatible signer and signing lineage.
+# Use the final signed artifact from tools/release-apk.sh or GitHub Releases.
 ```
 
 Layout and emulator builds: `gradle assemblePreview` (side-by-side R8 `.rust` build) and `gradle assembleDebug -Pemulator` (includes `DemoActivity` with synthetic data).
+
+Keep the installed app and its database intact if Android refuses an upgrade. A debug-signed release build cannot replace a production install.
+
+## Dependency updates
+
+The weekly workflow proposes Signal dependency updates in a pull request. It runs the Rust checks and a separate Android debug build without loading release keys. Review the changes, verify the version and user agent, then use the regular release workflow for signing and publishing.
 
 ## Technical Notes
 
@@ -45,4 +51,4 @@ Layout and emulator builds: `gradle assemblePreview` (side-by-side R8 `.rust` bu
 
 ## License
 
-GPL-3.0. See [LICENSE](./LICENSE). Required because Hvisk links Signal's [libsignal](https://github.com/signalapp/libsignal) and [RingRTC](https://github.com/signalapp/ringrtc) (AGPL-3.0), with protocol flows adapted from [signal-cli](https://github.com/AsamK/signal-cli) (GPL-3.0). All other Atlify repositories are Apache-2.0.
+GPL-3.0. See [LICENSE](./LICENSE). Hvisk links Signal's [libsignal](https://github.com/signalapp/libsignal) and [RingRTC](https://github.com/signalapp/ringrtc) (AGPL-3.0), with protocol flows adapted from [signal-cli](https://github.com/AsamK/signal-cli) (GPL-3.0). All other Atlify repositories are Apache-2.0.
