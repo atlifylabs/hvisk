@@ -10,11 +10,7 @@
         android:scaleX="1.869107" android:scaleY="1.869107"
         android:translateX="-5.811429" android:translateY="-5.811429">
         <path
-            android:pathData="M46.000,31.000A14,14 0,0 1 44.734,36.818 M42.578,40.171A14,14 0,0 1 37.810,43.738 M33.984,44.859A14,14 0,0 1 28.046,44.430 M24.421,42.771A14,14 0,0 1 20.215,38.557 M18.563,34.929A14,14 0,0 1 18.145,28.989 M19.274,25.166A14,14 0,0 1 22.849,20.405 M26.206,18.255A14,14 0,0 1 32.027,17.000 M35.971,17.575A14,14 0,0 1 41.191,20.440 M43.795,23.458A14,14 0,0 1 45.862,29.042"
-            android:strokeColor="#FFFFFF"
-            android:strokeWidth="1.781599" />
-        <path
-            android:pathData="M26 31C28 28 30 34 32 31C34 28 36 34 38 31"
+            android:pathData="M27.019 41.737A11.235 11.235 0 1 0 22.038 37.168L21.289 43.535Z"
             android:strokeColor="#FFFFFF"
             android:strokeWidth="1.781599"
             android:strokeLineCap="round"
