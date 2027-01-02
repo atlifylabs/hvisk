@@ -134,12 +134,12 @@ def sample_review(*, author_is_developer: bool = True) -> dict[str, Any]:
         "topic_id": 16492,
         "username": "kongeskog",
         "apk_version": "0.2.7",
-        "apk_link": "https://github.com/kongeskog/still/releases/download/v0.2.7/still-0.2.7.apk",
+        "apk_link": "https://github.com/atlifylabs/hvisk/releases/download/v0.2.7/hvisk-0.2.7-android.apk",
         "apk_checksum": SHA_OLD,
         "app_description": "Hvisk description",
         "known_issues": "- Early software",
         "screenshot_urls": ["https://forum.mudita.com/uploads/1.png"],
-        "icon_url": "https://raw.githubusercontent.com/kongeskog/still/main/docs/icon.png",
+        "icon_url": "https://raw.githubusercontent.com/atlifylabs/hvisk/main/docs/icon.png",
         "mmd_dedicated": True,
         "author_is_developer": author_is_developer,
         "author_rating": None if author_is_developer else 5,
@@ -151,7 +151,7 @@ class UpdateForumReleaseTest(unittest.TestCase):
         dev_payload = MOD.build_review_update_payload(
             sample_review(author_is_developer=True),
             version="0.2.8",
-            apk_url="https://example.com/still-0.2.8.apk",
+            apk_url="https://example.com/hvisk-0.2.8-android.apk",
             checksum=f"sha256:{SHA_NEW.upper()}",
         )
         r = dev_payload["review"]
@@ -166,7 +166,7 @@ class UpdateForumReleaseTest(unittest.TestCase):
         reviewer_payload = MOD.build_review_update_payload(
             sample_review(author_is_developer=False),
             version="0.2.8",
-            apk_url="https://example.com/still-0.2.8.apk",
+            apk_url="https://example.com/hvisk-0.2.8-android.apk",
             checksum=SHA_NEW,
         )
         self.assertEqual(reviewer_payload["review"]["author_rating"], 5)
@@ -177,7 +177,7 @@ class UpdateForumReleaseTest(unittest.TestCase):
             client,
             topic_id=16492,
             version="0.2.8",
-            apk_url="https://github.com/kongeskog/still/releases/download/v0.2.8/still-0.2.8.apk",
+            apk_url="https://github.com/atlifylabs/hvisk/releases/download/v0.2.8/hvisk-0.2.8-android.apk",
             checksum=SHA_NEW,
             notes="## What's New\n- Fixed stuck call state",
             poll_attempts=2,
@@ -195,7 +195,7 @@ class UpdateForumReleaseTest(unittest.TestCase):
 
     def test_idempotent_rerun_skips_review_put_and_duplicate_notes(self) -> None:
         client = FakeForumClient(sample_review())
-        url = "https://github.com/kongeskog/still/releases/download/v0.2.8/still-0.2.8.apk"
+        url = "https://github.com/atlifylabs/hvisk/releases/download/v0.2.8/hvisk-0.2.8-android.apk"
         notes = "## What's New\n- Fixed stuck call state"
         MOD.update_forum_release(
             client, topic_id=16492, version="0.2.8", apk_url=url, checksum=SHA_NEW, notes=notes,
@@ -219,7 +219,7 @@ class UpdateForumReleaseTest(unittest.TestCase):
                 client,
                 topic_id=16492,
                 version="0.2.8",
-                apk_url="https://github.com/kongeskog/still/releases/download/v0.2.8/still-0.2.8.apk",
+                apk_url="https://github.com/atlifylabs/hvisk/releases/download/v0.2.8/hvisk-0.2.8-android.apk",
                 checksum=SHA_NEW,
                 notes="notes",
                 poll_attempts=1,
@@ -233,7 +233,7 @@ class UpdateForumReleaseTest(unittest.TestCase):
             client,
             topic_id=16492,
             version="0.2.8",
-            apk_url="https://github.com/kongeskog/still/releases/download/v0.2.8/still-0.2.8.apk",
+            apk_url="https://github.com/atlifylabs/hvisk/releases/download/v0.2.8/hvisk-0.2.8-android.apk",
             checksum=SHA_NEW,
             notes="notes",
             dry_run=True,
@@ -244,7 +244,7 @@ class UpdateForumReleaseTest(unittest.TestCase):
 
     def test_checksum_only_refresh_does_not_duplicate_release_notes(self) -> None:
         client = FakeForumClient(sample_review())
-        url = "https://github.com/kongeskog/still/releases/download/v0.2.8/still-0.2.8.apk"
+        url = "https://github.com/atlifylabs/hvisk/releases/download/v0.2.8/hvisk-0.2.8-android.apk"
         notes = "## What's New\n- Fixed stuck call state"
         MOD.update_forum_release(
             client, topic_id=16492, version="0.2.8", apk_url=url, checksum=SHA_NEW, notes=notes,

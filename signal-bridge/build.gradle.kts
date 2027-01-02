@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = "com.kongeskog.still.bridge"
+    namespace = "com.atlify.hvisk.bridge"
     compileSdk = 35
     buildToolsVersion = "34.0.0"
     defaultConfig {

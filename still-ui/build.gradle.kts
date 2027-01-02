@@ -7,7 +7,7 @@ plugins {
 }
 
 android {
-    namespace = "com.kongeskog.still.ui"
+    namespace = "com.atlify.hvisk.ui"
     compileSdk = 35
     buildToolsVersion = "34.0.0"
     defaultConfig { minSdk = 31 }

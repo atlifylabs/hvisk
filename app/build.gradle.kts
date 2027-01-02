@@ -9,13 +9,13 @@ plugins {
 }
 
 android {
-    namespace = "com.kongeskog.still"
+    namespace = "com.atlify.hvisk"
     compileSdk = 35
     buildToolsVersion = "34.0.0"
     // Must name the installed NDK, or AGP cannot strip libsignal's 124 MB of debug symbols.
     ndkVersion = "27.1.12297006"
     defaultConfig {
-        applicationId = "com.kongeskog.still"
+        applicationId = "com.atlify.hvisk"
         minSdk = 31
         targetSdk = 31 // the Kompakt runs Android 12
         versionCode = 3001
@@ -55,8 +55,8 @@ android {
             signingConfig = signingConfigs.findByName("local") ?: signingConfigs.getByName("debug")
         }
         create("preview") {
-            // R8-minified side-by-side build (`com.kongeskog.still.rust`, "Hvisk (Rust)") for
-            // full-speed testing on the Kompakt without touching the production `com.kongeskog.still` install.
+            // R8-minified side-by-side build (`com.atlify.hvisk.rust`, "Hvisk (Rust)") for
+            // full-speed testing on the Kompakt without touching the production `com.atlify.hvisk` install.
             initWith(getByName("release"))
             applicationIdSuffix = ".rust"
             versionNameSuffix = "-rust"

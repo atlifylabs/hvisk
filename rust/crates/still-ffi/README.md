@@ -20,7 +20,7 @@ core into `libstill_ffi.so` and generates the Kotlin bindings consumed by
 - [`boltffi.toml`](boltffi.toml):
   - Targets Android `arm64` and `x86_64` (`min_sdk = 31`).
   - Generates Kotlin into `../../../signal-bridge/src/main/rust-gen` under package
-    `com.kongeskog.still.bridge.rust`.
+    `com.atlify.hvisk.bridge.rust`.
   - Packs native `.so` files into `../../../signal-bridge/src/main/jniLibs`.
   - Links with `-Wl,-z,max-page-size=16384` (16 KiB page compatibility), static C++
     runtime (`-lc++_static -lc++abi`), and `-Wl,--exclude-libs,ALL`.

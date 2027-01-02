@@ -3,7 +3,7 @@
 -keep class org.webrtc.** { *; }
 
 # BoltFFI JNI bridge and callbacks for Still's Rust core (`libstill_ffi.so`).
--keep class com.kongeskog.still.bridge.rust.** { *; }
+-keep class com.atlify.hvisk.bridge.rust.** { *; }
 -keepattributes *Annotation*,Signature,InnerClasses,EnclosingMethod
 -dontwarn org.signal.ringrtc.**
 -dontwarn org.webrtc.**

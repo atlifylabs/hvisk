@@ -44,7 +44,7 @@ The weekly workflow proposes Signal dependency updates in a pull request. It run
 
 ## Technical Notes
 
-- **Package & database continuity:** The Android `applicationId` remains `com.kongeskog.still` and Room migrations 1–12+ are preserved so active primary devices upgrade safely in place.
+- **Android ID** `com.atlify.hvisk` starts with separate storage. Use a supported Signal linking flow. Previous message history and account keys do not transfer automatically.
 - **Storage encryption:** SQLite uses `sqlite3mc` (SQLCipher v4, `AES-256-CBC` + `HMAC-SHA512`) under a 256-bit key wrapped by hardware Android Keystore (`AES-256-GCM`). Attachments use chunked `AES-256-GCM-SIV` (`.stla`) decrypted in memory; Rust heap is zeroed on free via `zeroizing-alloc`.
 - **Upstream `libsignal` expiry:** Signal servers expire client builds ~90 days after release (Hvisk warns at 60 days). Bump `libsignal` in `rust/Cargo.toml`, update `USER_AGENT` and `LIBRARIES_UPDATED` in `rust/crates/still-signal/src/env.rs`, and rebuild bindings.
 - **Unofficial client:** Hvisk is not affiliated with or endorsed by Signal or Mudita. Screenshot assets live under `docs/screenshots/` for [atlify.com/hvisk](https://atlify.com/hvisk).

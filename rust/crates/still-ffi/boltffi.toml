@@ -21,7 +21,7 @@ output = "dist/android"
 min_sdk = 31
 
 [targets.android.kotlin]
-package = "com.kongeskog.still.bridge.rust"
+package = "com.atlify.hvisk.bridge.rust"
 output = "../../../signal-bridge/src/main/rust-gen"
 api_style = "top_level"
 error_style = "throwing"

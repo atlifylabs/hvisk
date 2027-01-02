@@ -9,6 +9,6 @@ Inherits global rules from [`../standards/AGENTS.md`](../standards/AGENTS.md) an
 - Android UI & app: `gradle :still-ui:testReleaseUnitTest :signal-bridge:testReleaseUnitTest :app:assembleDebug` (or `:app:assembleRelease` with prebuilt arm64 `libstill_ffi.so`).
 
 ## Repo Invariants
-- **Preserve `applicationId = "com.kongeskog.still"`** and all Room/SQLCipher DB migrations. Store UI-only prefs (such as `appearance_mode`) in separate `still_ui_prefs` `SharedPreferences`, never in Signal's encrypted DB.
+- **Preserve `applicationId = "com.atlify.hvisk"`** and all Room/SQLCipher DB migrations. Store UI-only prefs (such as `appearance_mode`) in separate `still_ui_prefs` `SharedPreferences`, never in Signal's encrypted DB.
 - Keep `QrCode` black modules over a `#ffffff` background in Dark mode, `BarPrimary` outlined, and Settings as an open-line gear icon.
 - Never trigger `sync-forum.yml` or capture screenshots of live private Signal chats.

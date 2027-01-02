@@ -1,20 +1,23 @@
 <!-- Generated from standards/assets/logos by sync-brand.py. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="48dp" android:height="48dp"
-    android:viewportWidth="64" android:viewportHeight="64">
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
     <path
-        android:pathData="M18,4h28a14,14 0,0 1 14,14v28a14,14 0,0 1 -14,14h-28a14,14 0,0 1 -14,-14v-28a14,14 0,0 1 14,-14Z"
+        android:pathData="M25.67,1.665H82.33A24.005,24.005 0,0 1 106.335,25.67V82.33A24.005,24.005 0,0 1 82.33,106.335H25.67A24.005,24.005 0,0 1 1.665,82.33V25.67A24.005,24.005 0,0 1 25.67,1.665Z"
         android:fillColor="#FFFFFF"
-        android:strokeColor="#000000"
-        android:strokeWidth="3.5" />
-    <path
-        android:pathData="M46.000,31.000A14,14 0,0 1 44.734,36.818 M42.578,40.171A14,14 0,0 1 37.810,43.738 M33.984,44.859A14,14 0,0 1 28.046,44.430 M24.421,42.771A14,14 0,0 1 20.215,38.557 M18.563,34.929A14,14 0,0 1 18.145,28.989 M19.274,25.166A14,14 0,0 1 22.849,20.405 M26.206,18.255A14,14 0,0 1 32.027,17.000 M35.971,17.575A14,14 0,0 1 41.191,20.440 M43.795,23.458A14,14 0,0 1 45.862,29.042"
-        android:strokeColor="#000000"
-        android:strokeWidth="3.2" />
-    <path
-        android:pathData="M26 31C28 28 30 34 32 31C34 28 36 34 38 31"
-        android:strokeColor="#000000"
-        android:strokeWidth="3.2"
-        android:strokeLineCap="round"
-        android:strokeLineJoin="round" />
+        android:strokeColor="#000000" android:strokeWidth="3.33" />
+    <group
+        android:scaleX="1.869107" android:scaleY="1.869107"
+        android:translateX="-5.811429" android:translateY="-5.811429">
+        <path
+            android:pathData="M46.000,31.000A14,14 0,0 1 44.734,36.818 M42.578,40.171A14,14 0,0 1 37.810,43.738 M33.984,44.859A14,14 0,0 1 28.046,44.430 M24.421,42.771A14,14 0,0 1 20.215,38.557 M18.563,34.929A14,14 0,0 1 18.145,28.989 M19.274,25.166A14,14 0,0 1 22.849,20.405 M26.206,18.255A14,14 0,0 1 32.027,17.000 M35.971,17.575A14,14 0,0 1 41.191,20.440 M43.795,23.458A14,14 0,0 1 45.862,29.042"
+            android:strokeColor="#000000"
+            android:strokeWidth="1.781599" />
+        <path
+            android:pathData="M26 31C28 28 30 34 32 31C34 28 36 34 38 31"
+            android:strokeColor="#000000"
+            android:strokeWidth="1.781599"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+    </group>
 </vector>

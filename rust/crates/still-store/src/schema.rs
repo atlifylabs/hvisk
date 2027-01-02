@@ -1,5 +1,5 @@
 //! Exact SQLite schema matching Hvisk's Room v12 database
-//! (`signal-bridge/schemas/com.kongeskog.still.bridge.db.StillDatabase/12.json`).
+//! (`signal-bridge/schemas/com.atlify.hvisk.bridge.db.StillDatabase/12.json`).
 //!
 //! Opening a freshly created encrypted database creates all 17 tables + indices and sets
 //! `PRAGMA user_version = 12`. Opening an existing v12 database (e.g., migrated from Room
