@@ -103,7 +103,7 @@
     <string name="send_voice_note">Sprachnachricht senden</string>
     <string name="sending_is_off_in_settings">Senden ist in den Einstellungen aus</string>
     <string name="settings">Einstellungen</string>
-    <string name="signal_messages_on_your_kompakt">Signal-Nachrichten auf deinem Kompakt.</string>
+    <string name="signal_messages_on_your_phone">Signal-Nachrichten auf deinem Telefon.</string>
     <string name="speaker">Lautsprecher</string>
     <string name="still_is_not_made_by_signal_or_mudita">Hvisk stammt nicht von Signal oder Mudita.</string>
     <string name="still_joins_your_signal_account_as_a_lin">Hvisk tritt deinem Signal-Konto als verknüpftes Gerät bei, wie Signal Desktop. Deine Signal-App funktioniert weiter.</string>

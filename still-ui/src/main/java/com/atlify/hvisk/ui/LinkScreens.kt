@@ -35,7 +35,7 @@ fun WelcomeScreen(onLink: () -> Unit) {
             Modifier.weight(1f).fillMaxWidth().padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            TextMMD(stringResource(R.string.signal_messages_on_your_kompakt), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+            TextMMD(stringResource(R.string.signal_messages_on_your_phone), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
             TextMMD(
                 stringResource(R.string.still_joins_your_signal_account_as_a_lin),
                 style = MaterialTheme.typography.bodyLarge,

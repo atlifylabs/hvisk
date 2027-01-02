@@ -1,7 +1,7 @@
 # still-ui
 
 Stateless Jetpack Compose UI library for Hvisk, built with Mudita's
-[MMD](https://github.com/mudita/MMD) components for the Kompakt's E Ink display.
+[MMD](https://github.com/mudita/MMD) components for E-Ink phones.
 This module has **no dependency on `signal-bridge` or Rust**; every screen takes plain UI
 data classes and callbacks.
 
