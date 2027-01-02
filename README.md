@@ -1,6 +1,6 @@
 # <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/atlifylabs/standards/main/assets/logos/hvisk-dark.svg"><img src="https://raw.githubusercontent.com/atlifylabs/standards/main/assets/logos/hvisk-light.svg" width="40" height="40" align="center" alt=""></picture> Hvisk (Whisper)
 
-> Minimal monochrome E-Ink Signal client for the Mudita Kompakt backed by Signal's official Rust `libsignal` and `RingRTC` libraries.
+> Private messages and voice calls on E-Ink Android phones, with a high-contrast inbox and no animations.
 
 [atlify.com/hvisk](https://atlify.com/hvisk) · [Releases](https://github.com/atlifylabs/hvisk/releases/latest) · `GPL-3.0`
 
@@ -44,6 +44,7 @@ The weekly workflow proposes Signal dependency updates in a pull request. It run
 
 ## Technical Notes
 
+- **Account compatibility.** Link Hvisk to an existing Signal account from the official app. You can later promote the linked phone to your primary device.
 - **Android ID** `com.atlify.hvisk` starts with separate storage. Use a supported Signal linking flow. Previous message history and account keys do not transfer automatically.
 - **Storage encryption:** SQLite uses `sqlite3mc` (SQLCipher v4, `AES-256-CBC` + `HMAC-SHA512`) under a 256-bit key wrapped by hardware Android Keystore (`AES-256-GCM`). Attachments use chunked `AES-256-GCM-SIV` (`.stla`) decrypted in memory; Rust heap is zeroed on free via `zeroizing-alloc`.
 - **Upstream `libsignal` expiry:** Signal servers expire client builds ~90 days after release (Hvisk warns at 60 days). Bump `libsignal` in `rust/Cargo.toml`, update `USER_AGENT` and `LIBRARIES_UPDATED` in `rust/crates/still-signal/src/env.rs`, and rebuild bindings.
